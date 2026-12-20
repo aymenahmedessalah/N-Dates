@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { ArrowDownRight, ArrowRight, Globe2, Menu, X } from "lucide-react";
+import RegionalMap from "@/components/RegionalMap";
 
 type Lang = "en" | "fr" | "ar";
 const copy = {
@@ -180,6 +181,8 @@ export default function Home() {
           <p className="text-[11px] text-white/55 mt-6">{lang === "ar" ? "مصادر الصور: Wikimedia Commons — صور واحات قبلي والجنوب التونسي." : "Image sources: Wikimedia Commons — Kebili oasis and southern Tunisia photographs."} <a className="underline underline-offset-4" href="https://commons.wikimedia.org/wiki/Category:Oasis_wetlands_of_Kebili" target="_blank" rel="noreferrer">Image collection & credits</a></p>
         </div>
       </section>
+
+      <RegionalMap lang={lang} />
 
       <section id="story" className="section bg-[#f1eadf]">
         <div className="container story-grid">
