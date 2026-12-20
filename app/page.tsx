@@ -1,0 +1,213 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { ArrowDownRight, ArrowRight, Check, Globe2, Leaf, Menu, PackageCheck, ShieldCheck, Sprout, Truck, X } from "lucide-react";
+
+type Lang = "en" | "fr" | "ar";
+const copy = {
+  en: {
+    nav: ["Our dates", "Our story", "Quality", "Packaging"],
+    eyebrow: "From the heart of Tunisia",
+    titleA: "The taste of", titleB: "an oasis.", intro: "Carefully selected Tunisian dates, thoughtfully prepared and packed for partners around the world.",
+    explore: "Explore our dates", quote: "Request a wholesale quote",
+    productsEyebrow: "Our selection", productsTitle: "A harvest worth sharing.", productsIntro: "A considered selection of Tunisian date varieties, prepared for professional buyers and export markets.",
+    varieties: [
+      ["Deglet Nour", "The radiant, naturally translucent date known as the queen of dates.", "Flagship variety"],
+      ["Allig", "A rich, dark date with a soft texture and a deep, caramel-like taste.", "Traditional variety"],
+      ["Kenta", "A golden-toned Tunisian date with a delicate sweetness.", "Seasonal selection"]
+    ],
+    storyEyebrow: "Rooted in Nefzaoua", storyTitle: "Where the desert gives its sweetest gift.", storyText: "In southern Tunisia, the Nefzaoua region is shaped by palm groves, warm light and generations of date-growing knowledge. NEFZAOUA DATES brings this heritage to a modern wholesale and export experience — with careful selection, clear specifications and packaging designed for the journey.",
+    stats: [["01", "Tunisian origin"], ["05–20 kg", "Export cartons"], ["B2B", "Wholesale focus"]],
+    qualityEyebrow: "Our promise", qualityTitle: "Care in every detail.",
+    quality: [["01", "Careful selection", "Product selection guided by variety, appearance, size and the agreed grade."], ["02", "Thoughtful packing", "Food-contact inner packaging and sturdy cartons, prepared to match each order."], ["03", "Traceable batches", "Batch identification and clear packing details, subject to the final product specification."]],
+    packEyebrow: "Prepared for the journey", packTitle: "Packaging with purpose.", packText: "A clean, confident presentation for wholesale partners. Carton sizes are designed around practical export quantities, with final pack specifications confirmed for each order.",
+    quoteEyebrow: "Let's work together", quoteTitle: "Tell us what your market needs.", quoteText: "Share your destination, preferred variety and volume. Our team can prepare a tailored wholesale quotation.",
+    country: "Destination country", selectCountry: "Choose a country", variety: "Date variety", chooseVariety: "Choose a variety", size: "Carton size", cartons: "Number of cartons", name: "Your name", email: "Business email", company: "Company", notes: "Additional requirements", notesPlaceholder: "Grade, packaging, target delivery window…", totalWeight: "Estimated total weight", submit: "Prepare quote request", quoteHint: "No public prices are shown. Final pricing depends on variety, grade, volume, packaging and destination.",
+    footerText: "Tunisian dates, thoughtfully selected and prepared for wholesale partners around the world.", quickLinks: "Explore", contact: "Wholesale enquiries", rights: "All rights reserved.",
+    copied: "Your quote request has been copied. Paste it into your email or business message to send it to us.", copyFail: "Please copy the quote details from the form and send them to your supplier contact."
+  },
+  fr: {
+    nav: ["Nos dattes", "Notre histoire", "Qualité", "Emballage"],
+    eyebrow: "Au cœur de la Tunisie",
+    titleA: "Le goût d’une", titleB: "oasis.", intro: "Des dattes tunisiennes soigneusement sélectionnées, préparées et conditionnées pour nos partenaires dans le monde entier.",
+    explore: "Découvrir nos dattes", quote: "Demander un devis grossiste",
+    productsEyebrow: "Notre sélection", productsTitle: "Une récolte à partager.", productsIntro: "Une sélection de variétés tunisiennes destinée aux acheteurs professionnels et aux marchés d’exportation.",
+    varieties: [
+      ["Deglet Nour", "La datte lumineuse et naturellement translucide, reine des dattes.", "Variété phare"],
+      ["Allig", "Une datte brune, généreuse et moelleuse aux notes profondes.", "Variété traditionnelle"],
+      ["Kenta", "Une datte tunisienne dorée à la douceur délicate.", "Sélection saisonnière"]
+    ],
+    storyEyebrow: "Enracinés à Nefzaoua", storyTitle: "Là où le désert offre son plus doux cadeau.", storyText: "Dans le sud tunisien, la région de Nefzaoua est façonnée par les palmeraies, la lumière et des générations de savoir-faire. NEFZAOUA DATES fait vivre cet héritage dans une expérience moderne de vente en gros et d’exportation, fondée sur la sélection, la clarté et un emballage adapté au transport.",
+    stats: [["01", "Origine tunisienne"], ["05–20 kg", "Cartons export"], ["B2B", "Vente en gros"]],
+    qualityEyebrow: "Notre engagement", qualityTitle: "Le soin dans chaque détail.",
+    quality: [["01", "Sélection attentive", "Sélection selon la variété, l’aspect, le calibre et le grade convenu."], ["02", "Conditionnement soigné", "Emballage intérieur apte au contact alimentaire et cartons résistants, selon la commande."], ["03", "Lots identifiables", "Identification des lots et informations de conditionnement, selon la spécification finale."]],
+    packEyebrow: "Prêts pour le voyage", packTitle: "Un emballage qui a du sens.", packText: "Une présentation sobre et professionnelle pour les partenaires grossistes. Les formats sont pensés pour l’export, avec les spécifications finales confirmées pour chaque commande.",
+    quoteEyebrow: "Collaborons", quoteTitle: "Parlons des besoins de votre marché.", quoteText: "Indiquez votre destination, la variété et le volume souhaités. Nous préparerons une offre de gros adaptée.",
+    country: "Pays de destination", selectCountry: "Choisir un pays", variety: "Variété", chooseVariety: "Choisir une variété", size: "Format du carton", cartons: "Nombre de cartons", name: "Votre nom", email: "E-mail professionnel", company: "Entreprise", notes: "Besoins complémentaires", notesPlaceholder: "Calibre, emballage, délai souhaité…", totalWeight: "Poids total estimé", submit: "Préparer la demande", quoteHint: "Aucun prix public n’est affiché. Le tarif dépend de la variété, du grade, du volume, de l’emballage et de la destination.",
+    footerText: "Des dattes tunisiennes sélectionnées avec soin pour les partenaires grossistes du monde entier.", quickLinks: "Découvrir", contact: "Demandes grossistes", rights: "Tous droits réservés.",
+    copied: "Votre demande a été copiée. Collez-la dans votre e-mail ou votre message professionnel pour nous l’envoyer.", copyFail: "Veuillez copier les détails du devis et les envoyer à votre contact fournisseur."
+  },
+  ar: {
+    nav: ["منتجاتنا", "قصتنا", "الجودة", "التعليب"],
+    eyebrow: "من قلب تونس",
+    titleA: "مذاق", titleB: "الواحة.", intro: "تمور تونسية مختارة بعناية، مجهزة ومعلبة لتصل إلى شركائنا في مختلف أنحاء العالم.",
+    explore: "اكتشف تمورنا", quote: "اطلب عرض سعر بالجملة",
+    productsEyebrow: "اختياراتنا", productsTitle: "محصول يستحق المشاركة.", productsIntro: "تشكيلة من أصناف التمور التونسية موجهة للمشترين المحترفين وأسواق التصدير.",
+    varieties: [
+      ["دقلة نور", "الصنف التونسي المعروف بلونه الذهبي وشفافيته الطبيعية.", "الصنف الرئيسي"],
+      ["العليق", "تمر داكن غني القوام وذو مذاق عميق.", "صنف تقليدي"],
+      ["الكنتة", "تمر تونسي بلون ذهبي وحلاوة رقيقة.", "اختيار موسمي"]
+    ],
+    storyEyebrow: "جذورنا في نفزاوة", storyTitle: "حيث تمنحنا الصحراء أطيب خيراتها.", storyText: "في الجنوب التونسي، تتشكل منطقة نفزاوة من واحات النخيل والضوء الدافئ وخبرة أجيال في زراعة التمور. تجمع NEFZAOUA DATES هذا الإرث مع تجربة عصرية للبيع بالجملة والتصدير، تقوم على الاختيار الدقيق والمواصفات الواضحة والتغليف الملائم للنقل.",
+    stats: [["01", "منشأ تونسي"], ["05–20 كغ", "علب تصدير"], ["B2B", "بيع بالجملة"]],
+    qualityEyebrow: "التزامنا", qualityTitle: "عناية في كل تفصيل.",
+    quality: [["01", "اختيار دقيق", "اختيار المنتجات حسب الصنف والمظهر والحجم والدرجة المتفق عليها."], ["02", "تعليب مدروس", "تغليف داخلي ملائم لملامسة الغذاء وعلب كرتونية متينة حسب الطلب."], ["03", "تتبع الدفعات", "ترقيم الدفعات وبيانات التعليب وفق المواصفات النهائية للمنتج."]],
+    packEyebrow: "جاهزة للرحلة", packTitle: "تغليف يليق بمنتجنا.", packText: "تصميم أنيق واحترافي لشركائنا في تجارة الجملة. أحجام العلب مناسبة لكميات التصدير، مع تأكيد تفاصيل التغليف لكل طلبية.",
+    quoteEyebrow: "لنبنِ شراكة", quoteTitle: "أخبرنا بما يحتاجه سوقك.", quoteText: "حدد بلد الوجهة والصنف والكمية المطلوبة، وسنجهز لك عرض أسعار تجارياً مناسباً.",
+    country: "بلد الشحن", selectCountry: "اختر البلد", variety: "صنف التمور", chooseVariety: "اختر الصنف", size: "وزن العلبة", cartons: "عدد العلب", name: "الاسم", email: "البريد الإلكتروني المهني", company: "الشركة", notes: "متطلبات إضافية", notesPlaceholder: "الحجم، نوع التغليف، موعد التسليم…", totalWeight: "الوزن الإجمالي التقديري", submit: "إعداد طلب عرض السعر", quoteHint: "لا نعرض أسعاراً عامة. السعر النهائي حسب الصنف والجودة والكمية والتغليف وبلد الشحن.",
+    footerText: "تمور تونسية مختارة بعناية ومجهزة لشركاء البيع بالجملة في العالم.", quickLinks: "استكشف", contact: "طلبات البيع بالجملة", rights: "جميع الحقوق محفوظة.",
+    copied: "تم نسخ طلب عرض السعر. يمكنك لصقه في بريدك الإلكتروني أو رسالة عمل لإرساله.", copyFail: "انسخ تفاصيل الطلب وأرسلها إلى جهة التواصل التجارية.",
+  }
+};
+
+const products = [
+  { key: 0, image: "https://images.unsplash.com/photo-1604495772376-9657f0035eb5?auto=format&fit=crop&w=900&q=85", alt: "Fresh dates close up" },
+  { key: 1, image: "https://images.unsplash.com/photo-1590080877777-6d4b1d3d8f8f?auto=format&fit=crop&w=900&q=85", alt: "Dark dates in a bowl" },
+  { key: 2, image: "https://images.unsplash.com/photo-1603048719539-9ecb4aa2f4a9?auto=format&fit=crop&w=900&q=85", alt: "Golden dates" }
+];
+
+export default function Home() {
+  const [lang, setLang] = useState<Lang>("en");
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [country, setCountry] = useState("");
+  const [variety, setVariety] = useState("");
+  const [size, setSize] = useState("10");
+  const [cartons, setCartons] = useState(10);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [company, setCompany] = useState("");
+  const [notes, setNotes] = useState("");
+  const [notice, setNotice] = useState("");
+  const t = copy[lang];
+  const weight = useMemo(() => Number(size) * Math.max(1, Number(cartons) || 1), [size, cartons]);
+  const rtl = lang === "ar";
+
+  async function prepareQuote(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const message = [
+      "NEFZAOUA DATES — WHOLESALE ENQUIRY",
+      `Name: ${name}`, `Company: ${company}`, `Email: ${email}`,
+      `Destination: ${country}`, `Variety: ${variety}`,
+      `Carton size: ${size} kg`, `Cartons: ${cartons}`, `Estimated total: ${weight} kg`,
+      `Additional requirements: ${notes || "—"}`
+    ].join("\n");
+    try {
+      await navigator.clipboard.writeText(message);
+      setNotice(t.copied);
+    } catch {
+      setNotice(t.copyFail + "\n\n" + message);
+    }
+  }
+
+  return (
+    <main className={`site-shell ${rtl ? "lang-ar" : ""}`} dir={rtl ? "rtl" : "ltr"}>
+      <header className="absolute z-20 top-0 left-0 right-0 border-b border-white/15">
+        <div className="container h-[86px] flex items-center justify-between">
+          <a href="#" className="flex items-center gap-3 text-white">
+            <span className="w-10 h-10 border border-[#c6a46a] flex items-center justify-center text-[#d8bc88] font-display text-xl">N</span>
+            <span className="leading-tight"><strong className="block text-[13px] tracking-[.2em]">NEFZAOUA</strong><small className="block text-[9px] tracking-[.34em] text-[#d7bd8d] mt-1">DATES · TUNISIA</small></span>
+          </a>
+          <nav className="desktop-nav flex items-center gap-8">
+            {t.nav.map((item, i) => <a key={item} className="text-[10px] tracking-[.12em] uppercase text-white/80 hover:text-[#d6b77f]" href={["#dates", "#story", "#quality", "#packaging"][i]}>{item}</a>)}
+            <a href="#quote" className="border border-[#c6a46a] px-5 py-3 text-[10px] tracking-[.12em] uppercase text-[#e4ca9b] hover:bg-[#c6a46a] hover:text-[#102d21]">{t.quote}</a>
+          </nav>
+          <div className="flex items-center gap-3">
+            <div className="flex gap-1 text-[10px] text-white/80">
+              {(["en","fr","ar"] as Lang[]).map(l => <button key={l} onClick={() => setLang(l)} className={`px-1.5 py-1 uppercase ${lang===l ? "text-[#e2c58d] border-b border-[#c6a46a]" : ""}`}>{l}</button>)}
+            </div>
+            <button className="mobile-menu text-white" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu">{mobileOpen ? <X/> : <Menu/>}</button>
+          </div>
+        </div>
+        {mobileOpen && <div className="bg-[#102d21] px-6 py-5 flex flex-col gap-5 md:hidden">{t.nav.map((item,i)=><a key={item} onClick={()=>setMobileOpen(false)} href={["#dates","#story","#quality","#packaging"][i]} className="text-white text-xs uppercase tracking-widest">{item}</a>)}<a href="#quote" onClick={()=>setMobileOpen(false)} className="text-[#d6b77f] text-xs uppercase">{t.quote}</a></div>}
+      </header>
+
+      <section className="hero">
+        <div className="container hero-content">
+          <div className="eyebrow">{t.eyebrow}</div>
+          <h1>{t.titleA}<br/><em>{t.titleB}</em></h1>
+          <p className="hero-copy">{t.intro}</p>
+          <div className="flex flex-wrap gap-3 mt-9">
+            <a href="#dates" className="btn btn-dark">{t.explore}<ArrowRight size={15}/></a>
+            <a href="#quote" className="btn btn-outline">{t.quote}</a>
+          </div>
+          <div className="mt-16 flex items-center gap-3 text-[10px] tracking-[.16em] uppercase text-white/60"><span className="w-9 h-px bg-[#c6a46a]"/>{rtl ? "تمور تونسية · تجارة دولية" : "Tunisian dates · Global trade"}</div>
+        </div>
+        <div className="absolute bottom-7 right-8 text-white/60 hidden md:flex items-center gap-2 text-[9px] tracking-[.18em] uppercase"><ArrowDownRight size={14}/> Scroll to discover</div>
+      </section>
+
+      <section id="dates" className="section">
+        <div className="container">
+          <div className="section-head"><div><div className="eyebrow">{t.productsEyebrow}</div><h2>{t.productsTitle}</h2></div><p>{t.productsIntro}</p></div>
+          <div className="product-grid">
+            {products.map((p) => <article className="product-card" key={p.key}>
+              <div className="product-image"><img src={p.image} alt={p.alt}/><span className="absolute top-4 left-4 bg-[#f3ebdd] text-[#244532] text-[9px] tracking-widest uppercase px-3 py-2">{t.varieties[p.key][2]}</span></div>
+              <div className="product-info"><h3>{t.varieties[p.key][0]}</h3><p>{t.varieties[p.key][1]}</p><div className="product-meta"><span>{rtl ? "للطلب بالجملة" : lang==="fr" ? "Vente en gros" : "Wholesale only"}</span><span>5–20 KG</span></div></div>
+            </article>)}
+          </div>
+        </div>
+      </section>
+
+      <section id="story" className="section bg-[#f1eadf]">
+        <div className="container story-grid">
+          <div className="story-image"><img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1200&q=85" alt="Palm trees and desert landscape"/></div>
+          <div className="story-copy"><div className="eyebrow">{t.storyEyebrow}</div><h2>{t.storyTitle}</h2><p>{t.storyText}</p><div className="stat-row">{t.stats.map(([n,l])=><div className="stat" key={l}><strong>{n}</strong><span>{l}</span></div>)}</div></div>
+        </div>
+      </section>
+
+      <section id="quality" className="quality-band">
+        <div className="container">
+          <div className="eyebrow">{t.qualityEyebrow}</div><h2 className="font-display text-[clamp(38px,4vw,54px)] mt-4">{t.qualityTitle}</h2>
+          <div className="quality-grid">{t.quality.map(([n,h,p])=><div className="quality-item" key={n}><div className="number">{n}</div><h3>{h}</h3><p>{p}</p></div>)}</div>
+        </div>
+      </section>
+
+      <section id="packaging" className="packaging">
+        <div className="packaging-visual"><div className="pack-box"><small>NEFZAOUA</small><strong>DATES<br/>FROM TUNISIA</strong><span>SELECTED · PACKED · SHARED</span></div></div>
+        <div className="pack-copy"><div className="eyebrow">{t.packEyebrow}</div><h2>{t.packTitle}</h2><p>{t.packText}</p><div className="pack-sizes"><span>5 KG</span><span>10 KG</span><span>15 KG</span><span>20 KG</span></div><a href="#quote" className="btn btn-dark">{t.quote}<ArrowRight size={15}/></a></div>
+      </section>
+
+      <section id="quote" className="section quote-section">
+        <div className="container quote-layout">
+          <div className="quote-intro"><div className="eyebrow">{t.quoteEyebrow}</div><h2>{t.quoteTitle}</h2><p>{t.quoteText}</p><div className="mt-9 flex items-start gap-3 text-[#31533d]"><Globe2 size={19}/><span className="text-xs leading-6">{rtl ? "أسواق متعددة · كميات مرنة · طلبات مخصصة" : lang==="fr" ? "Marchés internationaux · Volumes flexibles · Offres sur mesure" : "International markets · Flexible volumes · Tailored offers"}</span></div></div>
+          <form className="quote-form" onSubmit={prepareQuote}>
+            <div className="form-grid">
+              <div className="field"><label>{t.name}</label><input required value={name} onChange={e=>setName(e.target.value)} placeholder=""/></div>
+              <div className="field"><label>{t.company}</label><input required value={company} onChange={e=>setCompany(e.target.value)}/></div>
+              <div className="field"><label>{t.email}</label><input required type="email" value={email} onChange={e=>setEmail(e.target.value)}/></div>
+              <div className="field"><label>{t.country}</label><input required value={country} onChange={e=>setCountry(e.target.value)} placeholder={t.selectCountry}/></div>
+              <div className="field"><label>{t.variety}</label><select required value={variety} onChange={e=>setVariety(e.target.value)}><option value="">{t.chooseVariety}</option><option>Deglet Nour</option><option>Allig</option><option>Kenta</option><option>Mixed selection</option></select></div>
+              <div className="field"><label>{t.size}</label><select value={size} onChange={e=>setSize(e.target.value)}>{["5","10","15","20"].map(v=><option key={v} value={v}>{v} KG</option>)}</select></div>
+              <div className="field full"><label>{t.cartons}</label><input type="number" min="1" max="100000" value={cartons} onChange={e=>setCartons(Math.max(1,Number(e.target.value)))}/></div>
+              <div className="field full"><label>{t.notes}</label><textarea rows={3} value={notes} onChange={e=>setNotes(e.target.value)} placeholder={t.notesPlaceholder}/></div>
+            </div>
+            <div className="quote-total"><span className="text-[10px] uppercase tracking-widest">{t.totalWeight}</span><strong>{weight.toLocaleString()} KG</strong></div>
+            <button className="btn btn-dark w-full" type="submit">{t.submit}<ArrowRight size={15}/></button>
+            <p className="form-note">{t.quoteHint}</p>
+            {notice && <div role="status" className="mt-4 p-4 bg-[#edf3ed] text-[#234a32] text-xs leading-6 whitespace-pre-wrap">{notice}</div>}
+          </form>
+        </div>
+      </section>
+
+      <footer className="footer">
+        <div className="container">
+          <div className="footer-grid">
+            <div><a href="#" className="inline-flex items-center gap-3"><span className="w-10 h-10 border border-[#c6a46a] flex items-center justify-center text-[#d8bc88] font-display text-xl">N</span><span><strong className="block text-[13px] tracking-[.2em]">NEFZAOUA</strong><small className="block text-[9px] tracking-[.34em] text-[#d7bd8d] mt-1">DATES · TUNISIA</small></span></a><p className="mt-5">{t.footerText}</p></div>
+            <div><h4>{t.quickLinks}</h4><a href="#dates">{t.nav[0]}</a><a href="#story">{t.nav[1]}</a><a href="#quality">{t.nav[2]}</a><a href="#packaging">{t.nav[3]}</a></div>
+            <div><h4>{t.contact}</h4><a href="#quote">{t.quote}</a><span>Wholesale · Export · B2B</span><span>Tunisia</span></div>
+          </div>
+          <div className="footer-bottom"><span>© {new Date().getFullYear()} NEFZAOUA DATES. {t.rights}</span><span>THE TASTE OF TUNISIA.</span></div>
+        </div>
+      </footer>
+    </main>
+  );
+}
