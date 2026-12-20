@@ -18,7 +18,7 @@ const copy = {
       ["Kenta", "A golden-toned Tunisian date with a delicate sweetness.", "Seasonal selection"]
     ],
     storyEyebrow: "Rooted in Nefzaoua", storyTitle: "Where the desert gives its sweetest gift.", storyText: "In southern Tunisia, the Nefzaoua region is shaped by palm groves, warm light and generations of date-growing knowledge. NEFZAOUA DATES brings this heritage to a modern wholesale and export experience — with careful selection, clear specifications and packaging designed for the journey.",
-    stats: [["01", "Tunisian origin"], ["05–20 kg", "Export cartons"], ["B2B", "Wholesale focus"]],
+    stats: [["01", "Tunisian origin"], ["05–20 kg", "Export cartons"], ["Bulk orders", "Wholesale service"]],
     qualityEyebrow: "Our promise", qualityTitle: "Care in every detail.",
     quality: [["01", "Careful selection", "Product selection guided by variety, appearance, size and the agreed grade."], ["02", "Thoughtful packing", "Food-contact inner packaging and sturdy cartons, prepared to match each order."], ["03", "Traceable batches", "Batch identification and clear packing details, subject to the final product specification."]],
     packEyebrow: "Prepared for the journey", packTitle: "Packaging with purpose.", packText: "A clean, confident presentation for wholesale partners. Carton sizes are designed around practical export quantities, with final pack specifications confirmed for each order.",
@@ -39,7 +39,7 @@ const copy = {
       ["Kenta", "Une datte tunisienne dorée à la douceur délicate.", "Sélection saisonnière"]
     ],
     storyEyebrow: "Enracinés à Nefzaoua", storyTitle: "Là où le désert offre son plus doux cadeau.", storyText: "Dans le sud tunisien, la région de Nefzaoua est façonnée par les palmeraies, la lumière et des générations de savoir-faire. NEFZAOUA DATES fait vivre cet héritage dans une expérience moderne de vente en gros et d’exportation, fondée sur la sélection, la clarté et un emballage adapté au transport.",
-    stats: [["01", "Origine tunisienne"], ["05–20 kg", "Cartons export"], ["B2B", "Vente en gros"]],
+    stats: [["01", "Origine tunisienne"], ["05–20 kg", "Cartons export"], ["Commandes en volume", "Service grossiste"]],
     qualityEyebrow: "Notre engagement", qualityTitle: "Le soin dans chaque détail.",
     quality: [["01", "Sélection attentive", "Sélection selon la variété, l’aspect, le calibre et le grade convenu."], ["02", "Conditionnement soigné", "Emballage intérieur apte au contact alimentaire et cartons résistants, selon la commande."], ["03", "Lots identifiables", "Identification des lots et informations de conditionnement, selon la spécification finale."]],
     packEyebrow: "Prêts pour le voyage", packTitle: "Un emballage qui a du sens.", packText: "Une présentation sobre et professionnelle pour les partenaires grossistes. Les formats sont pensés pour l’export, avec les spécifications finales confirmées pour chaque commande.",
@@ -60,7 +60,7 @@ const copy = {
       ["الكنتة", "تمر تونسي بلون ذهبي وحلاوة رقيقة.", "اختيار موسمي"]
     ],
     storyEyebrow: "جذورنا في نفزاوة", storyTitle: "حيث تمنحنا الصحراء أطيب خيراتها.", storyText: "في الجنوب التونسي، تتشكل منطقة نفزاوة من واحات النخيل والضوء الدافئ وخبرة أجيال في زراعة التمور. تجمع NEFZAOUA DATES هذا الإرث مع تجربة عصرية للبيع بالجملة والتصدير، تقوم على الاختيار الدقيق والمواصفات الواضحة والتغليف الملائم للنقل.",
-    stats: [["01", "منشأ تونسي"], ["05–20 كغ", "علب تصدير"], ["B2B", "بيع بالجملة"]],
+    stats: [["01", "منشأ تونسي"], ["05–20 كغ", "علب تصدير"], ["كميات تجارية", "خدمة البيع بالجملة"]],
     qualityEyebrow: "التزامنا", qualityTitle: "عناية في كل تفصيل.",
     quality: [["01", "اختيار دقيق", "اختيار المنتجات حسب الصنف والمظهر والحجم والدرجة المتفق عليها."], ["02", "تعليب مدروس", "تغليف داخلي ملائم لملامسة الغذاء وعلب كرتونية متينة حسب الطلب."], ["03", "تتبع الدفعات", "ترقيم الدفعات وبيانات التعليب وفق المواصفات النهائية للمنتج."]],
     packEyebrow: "جاهزة للرحلة", packTitle: "تغليف يليق بمنتجنا.", packText: "تصميم أنيق واحترافي لشركائنا في تجارة الجملة. أحجام العلب مناسبة لكميات التصدير، مع تأكيد تفاصيل التغليف لكل طلبية.",
@@ -76,6 +76,12 @@ const products = [
   { key: 1, image: "https://www.thehouseofdates.com/site/wp-content/uploads/2016/09/alig-1.jpg", alt: "Allig Tunisian dates, dark mahogany colour", source: "House of Dates Tunisia", sourceUrl: "https://www.thehouseofdates.com/site/varieties/" },
   { key: 2, image: "https://commons.wikimedia.org/wiki/Special:FilePath/Dattes%20Kenta.JPG", alt: "Kenta Tunisian dates", source: "Wikimedia Commons · Madhif", sourceUrl: "https://commons.wikimedia.org/wiki/File:Dattes_Kenta.JPG" }
 ];
+
+const shopCopy = {
+  en: { shop: "Shop now", shopIntro: "Choose your variety, add cartons to your basket and see your total instantly.", add: "Add to cart", size: "Carton size", cart: "Your basket", empty: "Your basket is empty. Add a carton from one of the varieties above.", weight: "Net date weight", rate: "Price per kg", subtotal: "Estimated total", reference: "Reference price", discount: "Saving", packaging: "Packaging preference", standard: "Standard packaging", shrink: "Shrink wrap", secure: "Secure packaging", packagingNote: "Any additional packaging cost will be confirmed before order acceptance.", wholesale: "Looking for wholesale quantities? Request a quote here.", remove: "Remove", send: "Copy order request", copied: "Order details copied. Send them to NEFZAOUA DATES to confirm availability and delivery.", tier: "Price per kg is based on the total net weight in your basket. Final order confirmation is required; online payment is not enabled yet." },
+  fr: { shop: "Acheter maintenant", shopIntro: "Choisissez votre variété, ajoutez des cartons au panier et consultez le total instantanément.", add: "Ajouter au panier", size: "Format du carton", cart: "Votre panier", empty: "Votre panier est vide. Ajoutez un carton parmi les variétés ci-dessus.", weight: "Poids net des dattes", rate: "Prix au kg", subtotal: "Total estimatif", reference: "Prix de référence", discount: "Économie", packaging: "Préférence d’emballage", standard: "Emballage standard", shrink: "Film rétractable", secure: "Emballage sécurisé", packagingNote: "Tout coût supplémentaire d’emballage sera confirmé avant acceptation de la commande.", wholesale: "Vous recherchez des quantités commerciales ? Demandez un devis ici.", remove: "Retirer", send: "Copier la demande", copied: "Les détails de la commande ont été copiés. Envoyez-les à NEFZAOUA DATES pour confirmer la disponibilité et la livraison.", tier: "Le prix au kg dépend du poids net total de votre panier. La commande doit être confirmée ; le paiement en ligne n’est pas encore activé." },
+  ar: { shop: "اطلب الآن", shopIntro: "اختر صنف التمور وحجم العلبة وأضفها إلى السلة لمشاهدة المجموع مباشرة.", add: "أضف إلى السلة", size: "وزن العلبة", cart: "سلة مشترياتك", empty: "السلة فارغة. أضف علبة من أحد الأصناف أعلاه.", weight: "الوزن الصافي للتمور", rate: "السعر للكيلوغرام", subtotal: "المجموع التقديري", reference: "السعر المرجعي", discount: "التوفير", packaging: "اختيار التغليف", standard: "التغليف العادي", shrink: "التغليف الحراري", secure: "التغليف الآمن", packagingNote: "يتم تأكيد أي تكلفة إضافية للتغليف قبل قبول الطلب.", wholesale: "تريد كميات تجارية؟ اطلب من هنا", remove: "حذف", send: "نسخ طلب الشراء", copied: "تم نسخ تفاصيل الطلب. أرسلها إلى NEFZAOUA DATES لتأكيد التوفر والتوصيل.", tier: "يُحسب سعر الكيلوغرام حسب الوزن الصافي الإجمالي في السلة. يلزم تأكيد الطلب؛ الدفع الإلكتروني غير متاح حالياً." }
+};
 
 const productProfiles = [
   {
@@ -99,6 +105,10 @@ export default function Home() {
   const [lang, setLang] = useState<Lang>("en");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [expandedProduct, setExpandedProduct] = useState<number | null>(null);
+  const [cart, setCart] = useState<{ productKey: number; size: number; qty: number }[]>([]);
+  const [packSizes, setPackSizes] = useState<Record<number, number>>({ 0: 5, 1: 5, 2: 5 });
+  const [packaging, setPackaging] = useState("standard");
+  const [cartNotice, setCartNotice] = useState("");
   const [country, setCountry] = useState("");
   const [variety, setVariety] = useState("");
   const [size, setSize] = useState("10");
@@ -111,6 +121,29 @@ export default function Home() {
   const t = copy[lang];
   const weight = useMemo(() => Number(size) * Math.max(1, Number(cartons) || 1), [size, cartons]);
   const rtl = lang === "ar";
+  const shop = shopCopy[lang];
+  const totalWeight = cart.reduce((sum, item) => sum + item.size * item.qty, 0);
+  const pricePerKg = totalWeight >= 20 ? 8 : totalWeight > 10 ? 12 : 15;
+  const orderTotal = Math.round(totalWeight * pricePerKg * 10) / 10;
+  const referenceTotal = Math.round(orderTotal * 1.3 * 10) / 10;
+  const discountPercent = referenceTotal > 0 ? Math.round((1 - orderTotal / referenceTotal) * 100) : 0;
+  const currency = lang === "ar" ? "د.ت" : "TND";
+  function addToCart(productKey: number) {
+    const selectedSize = packSizes[productKey] || 5;
+    setCart(current => {
+      const existing = current.find(item => item.productKey === productKey && item.size === selectedSize);
+      return existing ? current.map(item => item === existing ? { ...item, qty: item.qty + 1 } : item) : [...current, { productKey, size: selectedSize, qty: 1 }];
+    });
+    setCartNotice("");
+  }
+  function updateCartQty(index: number, delta: number) {
+    setCart(current => current.map((item, i) => i === index ? { ...item, qty: item.qty + delta } : item).filter(item => item.qty > 0));
+  }
+  async function copyCartRequest() {
+    const lines = cart.map(item => t.varieties[item.productKey][0] + " — " + item.size + " kg × " + item.qty);
+    const message = ["NEFZAOUA DATES — ORDER REQUEST", ...lines, "Net date weight: " + totalWeight + " kg", "Price per kg: " + pricePerKg + " TND", "Estimated total: " + orderTotal.toFixed(1) + " TND", "Packaging: " + packaging, "Please confirm availability, final packaging cost and delivery."].join("\n");
+    try { await navigator.clipboard.writeText(message); setCartNotice(shop.copied); } catch { setCartNotice(message); }
+  }
 
   async function prepareQuote(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -157,8 +190,8 @@ export default function Home() {
           <h1>{t.titleA}<br/><em>{t.titleB}</em></h1>
           <p className="hero-copy">{t.intro}</p>
           <div className="flex flex-wrap gap-3 mt-9">
-            <a href="#dates" className="btn btn-dark">{t.explore}<ArrowRight size={15}/></a>
-            <a href="#quote" className="btn btn-outline">{t.quote}</a>
+            <a href="#shop" className="btn btn-dark">{shop.shop}<ArrowRight size={15}/></a>
+            <a href="#quote" className="btn btn-outline">{shop.wholesale}</a>
           </div>
           <div className="mt-16 flex items-center gap-3 text-[10px] tracking-[.16em] uppercase text-white/60"><span className="w-9 h-px bg-[#c6a46a]"/>{rtl ? "تمور تونسية · تجارة دولية" : "Tunisian dates · Global trade"}</div>
         </div>
@@ -181,6 +214,10 @@ export default function Home() {
                 <div className="product-info">
                   <h3>{t.varieties[p.key][0]}</h3><p>{t.varieties[p.key][1]}</p>
                   <div className="product-price-row"><span>{labels.price}</span><strong>{labels.ask}</strong></div>
+                  <div className="mt-4 grid grid-cols-[1fr_auto] gap-3 items-end">
+                    <div className="field"><label>{shop.size}</label><select aria-label={shop.size + " " + t.varieties[p.key][0]} value={packSizes[p.key] || 5} onChange={e=>setPackSizes(current=>({...current,[p.key]:Number(e.target.value)}))}>{[5,10,15,20].map(v=><option key={v} value={v}>{v} kg</option>)}</select></div>
+                    <button type="button" className="btn btn-dark !px-4 !py-[13px] !text-[9px]" onClick={()=>addToCart(p.key)}>{shop.add}</button>
+                  </div>
                   <div className="product-meta"><span>{rtl ? "للبيع بالجملة والتجزئة" : lang==="fr" ? "Gros & détail" : "Wholesale & retail"}</span><span>5–20 KG</span></div>
                   <button className="product-details-toggle" type="button" aria-expanded={expandedProduct===p.key} onClick={()=>setExpandedProduct(expandedProduct===p.key ? null : p.key)}>{expandedProduct===p.key ? (rtl ? "إخفاء التفاصيل −" : lang==="fr" ? "Masquer −" : "Hide details −") : (rtl ? "اكتشف الصنف +" : lang==="fr" ? "Découvrir +" : "Discover this date +")}</button>
                 </div>
@@ -204,6 +241,26 @@ export default function Home() {
           </div>        </div>
       </section>
 
+      <section id="shop" className="section bg-[#fbf9f4]">
+        <div className="container">
+          <div className="section-head"><div><div className="eyebrow">{shop.shop}</div><h2>{shop.cart}</h2></div><p>{shop.shopIntro}</p></div>
+          <div className="cart-panel">
+            {cart.length === 0 ? <p className="cart-empty">{shop.empty}</p> : <div className="cart-lines">{cart.map((item,index)=><div className="cart-line" key={item.productKey + "-" + item.size}><div><strong>{t.varieties[item.productKey][0]}</strong><span>{item.size} kg · {shop.weight}</span></div><div className="cart-controls"><button type="button" aria-label="Decrease quantity" onClick={()=>updateCartQty(index,-1)}>−</button><b>{item.qty}</b><button type="button" aria-label="Increase quantity" onClick={()=>updateCartQty(index,1)}>+</button><button type="button" className="cart-remove" onClick={()=>setCart(current=>current.filter((_,i)=>i!==index))}>{shop.remove}</button></div></div>)}</div>}
+            <div className="cart-summary">
+              <div><span>{shop.weight}</span><strong>{totalWeight} kg</strong></div>
+              <div><span>{shop.rate}</span><strong>{pricePerKg} {currency}</strong></div>
+              <div><span>{shop.reference}</span><del>{referenceTotal.toFixed(1)} {currency}</del></div>
+              <div><span>{shop.discount}</span><strong>{discountPercent}%</strong></div>
+              <div className="cart-grand-total"><span>{shop.subtotal}</span><strong>{orderTotal.toFixed(1)} {currency}</strong></div>
+            </div>
+            <div className="field mt-5"><label>{shop.packaging}</label><select value={packaging} onChange={e=>setPackaging(e.target.value)}><option value="standard">{shop.standard}</option><option value="shrink">{shop.shrink}</option><option value="secure">{shop.secure}</option></select><p className="form-note">{shop.packagingNote}</p></div>
+            <p className="form-note mt-4">{shop.tier}</p>
+            <button type="button" className="btn btn-dark mt-5 w-full" onClick={copyCartRequest} disabled={cart.length===0}>{shop.send}<ArrowRight size={15}/></button>
+            {cartNotice && <p role="status" className="mt-4 text-sm text-[#245b43] whitespace-pre-wrap">{cartNotice}</p>}
+          </div>
+          <div className="wholesale-cta"><span>{shop.wholesale}</span><a href="#quote" className="btn btn-dark">{t.quote}<ArrowRight size={15}/></a></div>
+        </div>
+      </section>
 
       <section id="discover" className="section bg-[#123d2d] text-white">
         <div className="container">
@@ -276,7 +333,7 @@ export default function Home() {
           <div className="footer-grid">
             <div><a href="#" className="inline-flex items-center gap-3"><span className="w-10 h-10 border border-[#c6a46a] flex items-center justify-center text-[#d8bc88] font-display text-xl">N</span><span><strong className="block text-[13px] tracking-[.2em]">NEFZAOUA</strong><small className="block text-[9px] tracking-[.34em] text-[#d7bd8d] mt-1">DATES · TUNISIA</small></span></a><p className="mt-5">{t.footerText}</p></div>
             <div><h4>{t.quickLinks}</h4><a href="#dates">{t.nav[0]}</a><a href="#story">{t.nav[1]}</a><a href="#quality">{t.nav[2]}</a><a href="#packaging">{t.nav[3]}</a></div>
-            <div><h4>{t.contact}</h4><a href="#quote">{t.quote}</a><span>Wholesale · Export · B2B</span><span>Tunisia</span></div>
+            <div><h4>{t.contact}</h4><a href="#quote">{t.quote}</a><span>Wholesale · Export</span><span>Tunisia</span></div>
           </div>
           <div className="footer-bottom"><span>© {new Date().getFullYear()} NEFZAOUA DATES. {t.rights}</span><span>THE TASTE OF TUNISIA.</span></div>
         </div>
