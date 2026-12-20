@@ -72,14 +72,33 @@ const copy = {
 };
 
 const products = [
-  { key: 0, image: "https://images.unsplash.com/photo-1604495772376-9657f0035eb5?auto=format&fit=crop&w=900&q=85", alt: "Fresh dates close up" },
-  { key: 1, image: "https://images.unsplash.com/photo-1590080877777-6d4b1d3d8f8f?auto=format&fit=crop&w=900&q=85", alt: "Dark dates in a bowl" },
-  { key: 2, image: "https://images.unsplash.com/photo-1603048719539-9ecb4aa2f4a9?auto=format&fit=crop&w=900&q=85", alt: "Golden dates" }
+  { key: 0, image: "https://commons.wikimedia.org/wiki/Special:FilePath/Dattes%20deglet%20from%20Biskra.jpg", alt: "Tunisian Deglet Nour dates from Kebili", source: "Wikimedia Commons · M. Dhifallah", sourceUrl: "https://commons.wikimedia.org/wiki/File:Dattes_deglet_from_Biskra.jpg" },
+  { key: 1, image: "https://www.thehouseofdates.com/site/wp-content/uploads/2016/09/alig-1.jpg", alt: "Allig Tunisian dates, dark mahogany colour", source: "House of Dates Tunisia", sourceUrl: "https://www.thehouseofdates.com/site/varieties/" },
+  { key: 2, image: "https://commons.wikimedia.org/wiki/Special:FilePath/Dattes%20Kenta.JPG", alt: "Kenta Tunisian dates", source: "Wikimedia Commons · Madhif", sourceUrl: "https://commons.wikimedia.org/wiki/File:Dattes_Kenta.JPG" }
+];
+
+const productProfiles = [
+  {
+    ar: { texture: "لون ذهبي شبه شفاف، قوام طري ومذاق متوازن.", benefits: ["مصدر للطاقة من السكريات الطبيعية.", "الألياف الغذائية تساهم في دعم انتظام الهضم.", "يوفر البوتاسيوم والمغنيسيوم."], usage: "مناسب للاستهلاك اليومي، الضيافة والتقديم الفاخر." },
+    fr: { texture: "Teinte blonde translucide, chair tendre et saveur équilibrée.", benefits: ["Apporte de l’énergie grâce à ses glucides naturels.", "Les fibres contribuent au fonctionnement normal de la digestion.", "Apporte notamment du potassium et du magnésium."], usage: "Pour la consommation quotidienne, l’accueil et les présentations premium." },
+    en: { texture: "Translucent golden colour, tender flesh and balanced sweetness.", benefits: ["Provides energy from naturally occurring carbohydrates.", "Dietary fibre contributes to normal digestive function.", "Provides potassium and magnesium."], usage: "For everyday enjoyment, hospitality and premium serving." }
+  },
+  {
+    ar: { texture: "لون بني داكن مائل للماهوجني، قوام لين وشبه جاف وحلاوة غنية.", benefits: ["يوفر طاقة من الكربوهيدرات الطبيعية.", "يحتوي على ألياف غذائية.", "يساهم في مدّ الجسم بالبوتاسيوم."], usage: "مناسب للاستهلاك المباشر والاستعمال في الحلويات والمطبخ." },
+    fr: { texture: "Brun acajou foncé, chair souple semi-sèche et douceur généreuse.", benefits: ["Apporte de l’énergie issue des glucides naturels.", "Contient des fibres alimentaires.", "Contribue aux apports en potassium."], usage: "À déguster tel quel ou à utiliser en pâtisserie et en cuisine." },
+    en: { texture: "Dark mahogany colour, soft semi-dry flesh and rich sweetness.", benefits: ["Provides energy from natural carbohydrates.", "Contains dietary fibre.", "Contributes potassium to the diet."], usage: "Enjoy as a snack or use in baking and cooking." }
+  },
+  {
+    ar: { texture: "لون ذهبي فاتح، قوام نصف طري وحلاوة أخف من بعض الأصناف الأخرى.", benefits: ["مصدر للكربوهيدرات الطبيعية والطاقة.", "يحتوي على الألياف الغذائية.", "يوفر معادن من بينها البوتاسيوم."], usage: "مناسب للتناول اليومي والتقديم مع القهوة أو في وصفات الحلويات." },
+    fr: { texture: "Couleur or clair, texture mi-moelleuse et douceur plus légère.", benefits: ["Source de glucides naturellement présents et d’énergie.", "Contient des fibres alimentaires.", "Apporte des minéraux, dont le potassium."], usage: "Pour la dégustation quotidienne, avec le café ou en dessert." },
+    en: { texture: "Light golden colour, semi-soft texture and a gentler sweetness.", benefits: ["A source of naturally occurring carbohydrates and energy.", "Contains dietary fibre.", "Provides minerals including potassium."], usage: "For everyday snacking, serving with coffee or in desserts." }
+  }
 ];
 
 export default function Home() {
   const [lang, setLang] = useState<Lang>("en");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [expandedProduct, setExpandedProduct] = useState<number | null>(null);
   const [country, setCountry] = useState("");
   const [variety, setVariety] = useState("");
   const [size, setSize] = useState("10");
@@ -150,12 +169,39 @@ export default function Home() {
         <div className="container">
           <div className="section-head"><div><div className="eyebrow">{t.productsEyebrow}</div><h2>{t.productsTitle}</h2></div><p>{t.productsIntro}</p></div>
           <div className="product-grid">
-            {products.map((p) => <article className="product-card" key={p.key}>
-              <div className="product-image"><img src={p.image} alt={p.alt}/><span className="absolute top-4 left-4 bg-[#f3ebdd] text-[#244532] text-[9px] tracking-widest uppercase px-3 py-2">{t.varieties[p.key][2]}</span></div>
-              <div className="product-info"><h3>{t.varieties[p.key][0]}</h3><p>{t.varieties[p.key][1]}</p><div className="product-meta"><span>{rtl ? "للطلب بالجملة" : lang==="fr" ? "Vente en gros" : "Wholesale only"}</span><span>5–20 KG</span></div></div>
-            </article>)}
-          </div>
-        </div>
+            {products.map((p) => {
+              const profile = productProfiles[p.key][lang];
+              const labels = lang === "ar"
+                ? { price: "سعر العلبة", ask: "اطلب السعر", detail: "الملف الغذائي", per: "قيم مرجعية لكل 100 غ", calories: "السعرات", carbs: "الكربوهيدرات", fiber: "الألياف", sugars: "السكريات", protein: "البروتين", potassium: "البوتاسيوم", texture: "خصائص الصنف", benefits: "منافع غذائية", usage: "طرق الاستعمال", disclaimer: "قيم مرجعية تقريبية لتمر دقلة نور المجفف؛ تختلف حسب الصنف والدرجة والرطوبة والدفعة. ليست تحليلاً مخبرياً لهذا المنتج." }
+                : lang === "fr"
+                ? { price: "Prix du carton", ask: "Prix sur demande", detail: "Fiche nutritionnelle", per: "Valeurs indicatives pour 100 g", calories: "Énergie", carbs: "Glucides", fiber: "Fibres", sugars: "Sucres", protein: "Protéines", potassium: "Potassium", texture: "Caractéristiques", benefits: "Atouts nutritionnels", usage: "Utilisation", disclaimer: "Valeurs indicatives de référence pour la Deglet Nour séchée. Elles varient selon la variété, le grade, l’humidité et le lot. Ce produit n’a pas fait l’objet d’une analyse de laboratoire." }
+                : { price: "Carton price", ask: "Price on request", detail: "Nutrition profile", per: "Indicative values per 100 g", calories: "Energy", carbs: "Carbohydrates", fiber: "Dietary fibre", sugars: "Sugars", protein: "Protein", potassium: "Potassium", texture: "Characteristics", benefits: "Nutritional highlights", usage: "How to enjoy", disclaimer: "Indicative reference values for dried Deglet Nour dates. Values vary by variety, grade, moisture and batch. These are not laboratory results for this product." };
+              return <article className="product-card" key={p.key}>
+                <div className="product-image"><img src={p.image} alt={p.alt} loading="lazy"/><span className="absolute top-4 left-4 bg-[#f3ebdd] text-[#244532] text-[9px] tracking-widest uppercase px-3 py-2">{t.varieties[p.key][2]}</span></div>
+                <div className="product-info">
+                  <h3>{t.varieties[p.key][0]}</h3><p>{t.varieties[p.key][1]}</p>
+                  <div className="product-price-row"><span>{labels.price}</span><strong>{labels.ask}</strong></div>
+                  <div className="product-meta"><span>{rtl ? "للبيع بالجملة والتجزئة" : lang==="fr" ? "Gros & détail" : "Wholesale & retail"}</span><span>5–20 KG</span></div>
+                  <button className="product-details-toggle" type="button" aria-expanded={expandedProduct===p.key} onClick={()=>setExpandedProduct(expandedProduct===p.key ? null : p.key)}>{expandedProduct===p.key ? (rtl ? "إخفاء التفاصيل −" : lang==="fr" ? "Masquer −" : "Hide details −") : (rtl ? "اكتشف الصنف +" : lang==="fr" ? "Découvrir +" : "Discover this date +")}</button>
+                </div>
+                {expandedProduct===p.key && <div className="product-profile">
+                  <div className="eyebrow">{labels.detail}</div>
+                  <p className="profile-text"><strong>{labels.texture}:</strong> {profile.texture}</p>
+                  <h4>{labels.per}</h4>
+                  <div className="nutrition-grid">
+                    <span>{labels.calories}<b>282 kcal</b></span><span>{labels.carbs}<b>75.0 g</b></span>
+                    <span>{labels.fiber}<b>8.0 g</b></span><span>{labels.sugars}<b>63.4 g</b></span>
+                    <span>{labels.protein}<b>2.45 g</b></span><span>{labels.potassium}<b>656 mg</b></span>
+                  </div>
+                  <p className="profile-heading">{labels.benefits}</p>
+                  <ul>{profile.benefits.map((item,i)=><li key={i}>{item}</li>)}</ul>
+                  <p className="profile-text"><strong>{labels.usage}:</strong> {profile.usage}</p>
+                  <p className="nutrition-note">{labels.disclaimer}</p>
+                  <a className="image-credit" href={p.sourceUrl} target="_blank" rel="noreferrer">{p.source}</a>
+                </div>}
+              </article>;
+            })}
+          </div>        </div>
       </section>
 
 
