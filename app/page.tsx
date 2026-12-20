@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowDownRight, ArrowRight, Check, Globe2, Leaf, Menu, PackageCheck, ShieldCheck, Sprout, Truck, X } from "lucide-react";
+import { ArrowDownRight, ArrowRight, Globe2, Menu, X } from "lucide-react";
 
 type Lang = "en" | "fr" | "ar";
 const copy = {
