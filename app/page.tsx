@@ -157,9 +157,33 @@ export default function Home() {
         </div>
       </section>
 
+
+      <section id="discover" className="section bg-[#123d2d] text-white">
+        <div className="container">
+          <div className="eyebrow text-[#d7bd8d]">{lang === "ar" ? "اكتشف المنطقة" : lang === "fr" ? "À découvrir" : "Discover the region"}</div>
+          <h2 className="font-display text-[clamp(36px,4vw,54px)] mt-4 max-w-3xl">{lang === "ar" ? "من واحات نفزاوة، حكاية أرض وتمر." : lang === "fr" ? "Nefzaoua, une terre d’oasis et de dattes." : "Nefzaoua, a land of oases and dates."}</h2>
+          <p className="max-w-2xl text-white/75 leading-8 mt-4">{lang === "ar" ? "تعرف على واحات قبلي والنخيل ومشاهد الجنوب التونسي التي تمنح تمورنا أصلها وهويتها." : lang === "fr" ? "Découvrez les palmeraies de Kébili et les paysages du sud tunisien qui donnent à nos dattes leur origine et leur identité." : "Explore the palm groves of Kebili and the landscapes of southern Tunisia that give our dates their origin and identity."}</p>
+          <div className="grid md:grid-cols-3 gap-5 mt-10">
+            <figure className="min-w-0">
+              <img className="w-full aspect-[4/3] object-cover" src="https://commons.wikimedia.org/wiki/Special:FilePath/Zones%20humides%20oasiennes%20de%20K%C3%A9bili%2001.jpg" alt="Kebili oasis landscape in the Nefzaoua region" loading="lazy"/>
+              <figcaption className="mt-3 text-sm text-[#e4d3b3]">{lang === "ar" ? "واحات قبلي" : lang === "fr" ? "Les oasis de Kébili" : "The oases of Kebili"}</figcaption>
+            </figure>
+            <figure className="min-w-0">
+              <img className="w-full aspect-[4/3] object-cover" src="https://commons.wikimedia.org/wiki/Special:FilePath/Zones%20humides%20oasiennes%20de%20K%C3%A9bili%20sites%20Ramsar%20%283%29.jpg" alt="Wetland and palm grove near Zaafrane, Kebili" loading="lazy"/>
+              <figcaption className="mt-3 text-sm text-[#e4d3b3]">{lang === "ar" ? "المياه والنخيل في الواحة" : lang === "fr" ? "Eau et palmeraies" : "Water and palm groves"}</figcaption>
+            </figure>
+            <figure className="min-w-0">
+              <img className="w-full aspect-[4/3] object-cover" src="https://commons.wikimedia.org/wiki/Special:FilePath/Palm%20oasis%20in%20southern%20tunisia.jpg" alt="Palm oasis in southern Tunisia" loading="lazy"/>
+              <figcaption className="mt-3 text-sm text-[#e4d3b3]">{lang === "ar" ? "النخيل والصحراء التونسية" : lang === "fr" ? "Palmiers et désert tunisien" : "Palms and the Tunisian desert"}</figcaption>
+            </figure>
+          </div>
+          <p className="text-[11px] text-white/55 mt-6">{lang === "ar" ? "مصادر الصور: Wikimedia Commons — صور واحات قبلي والجنوب التونسي." : "Image sources: Wikimedia Commons — Kebili oasis and southern Tunisia photographs."} <a className="underline underline-offset-4" href="https://commons.wikimedia.org/wiki/Category:Oasis_wetlands_of_Kebili" target="_blank" rel="noreferrer">Image collection & credits</a></p>
+        </div>
+      </section>
+
       <section id="story" className="section bg-[#f1eadf]">
         <div className="container story-grid">
-          <div className="story-image"><img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1200&q=85" alt="Palm trees and desert landscape"/></div>
+          <div className="story-image"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Zones%20humides%20oasiennes%20de%20K%C3%A9bili%20sites%20Ramsar%20%281%29.jpg" alt="Oasis wetlands and date palm groves of Kebili, Nefzaoua" loading="lazy"/></div>
           <div className="story-copy"><div className="eyebrow">{t.storyEyebrow}</div><h2>{t.storyTitle}</h2><p>{t.storyText}</p><div className="stat-row">{t.stats.map(([n,l])=><div className="stat" key={l}><strong>{n}</strong><span>{l}</span></div>)}</div></div>
         </div>
       </section>
