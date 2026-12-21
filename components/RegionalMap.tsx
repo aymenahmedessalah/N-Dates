@@ -5,10 +5,9 @@ import { useEffect, useState } from "react";
 import type { GeoJSON as GeoJSONType } from "geojson";
 
 const MapContainer = dynamic(() => import("react-leaflet").then(m => m.MapContainer), { ssr: false });
-const TileLayer = dynamic(() => import("react-leaflet").then(m => m.TileLayer), { ssr: false });
-const Marker = dynamic(() => import("react-leaflet").then(m => m.Marker), { ssr: false });
-const Popup = dynamic(() => import("react-leaflet").then(m => m.Popup), { ssr: false });
 const GeoJSONLayer = dynamic(() => import("react-leaflet").then(m => m.GeoJSON), { ssr: false });
+const CircleMarker = dynamic(() => import("react-leaflet").then(m => m.CircleMarker), { ssr: false });
+const Tooltip = dynamic(() => import("react-leaflet").then(m => m.Tooltip), { ssr: false });
 
 const capitals = [
   ["Tunis","تونس",36.8065,10.1815],["Ariana","أريانة",36.8625,10.1956],["Ben Arous","بن عروس",36.7531,10.2189],["Manouba","منوبة",36.8080,10.0972],
@@ -20,9 +19,7 @@ const capitals = [
 ] as const;
 
 export default function RegionalMap({ lang = "en" }: { lang?: "ar" | "fr" | "en" }) {
-  const [country, setCountry] = useState("TN");
-  const [center, setCenter] = useState<[number, number]>([34, 9.5]);
-  const [zoom, setZoom] = useState(6);
+  const [center] = useState<[number, number]>([34, 9.5]);
   const [geo, setGeo] = useState<GeoJSONType | null>(null);
   const [ready, setReady] = useState(false);
   const isAr = lang === "ar";
@@ -30,38 +27,26 @@ export default function RegionalMap({ lang = "en" }: { lang?: "ar" | "fr" | "en"
   const description = isAr ? "اكتشف مناطق تونس ونقاط التواصل في الولايات الـ24. تتغير الخريطة تلقائياً حسب بلد زيارتك." : lang === "fr" ? "Explorez les 24 gouvernorats tunisiens. La carte s’adapte automatiquement au pays de votre visite." : "Explore Tunisia’s 24 governorates and regional connection points. The map adapts to your country of visit.";
   useEffect(() => {
     let active = true;
-    fetch("https://ipapi.co/json/").then(r => r.ok ? r.json() : null).then(async data => {
-      if (!active) return;
-      const code = String(data?.country_code || "TN").toUpperCase();
-      setCountry(code);
-      if (code !== "TN" && Number.isFinite(Number(data?.latitude)) && Number.isFinite(Number(data?.longitude))) {
-        setCenter([Number(data.latitude), Number(data.longitude)]);
-        setZoom(4);
-      }
-      setReady(true);
-    }).catch(() => { if (active) setReady(true); });
     fetch("https://cdn.jsdelivr.net/gh/Alaa-Taieb/map-tunisia@v1.3.0/dist/geojson/tunisia-governorates-medium.geojson")
-      .then(r => r.ok ? r.json() : null).then(data => { if (active && data) setGeo(data); }).catch(() => {});
+      .then(r => r.ok ? r.json() : null).then(data => { if (active && data) setGeo(data); if (active) setReady(true); }).catch(() => { if (active) setReady(true); });
     return () => { active = false; };
   }, []);
-  const tunisia = country === "TN";
+  const mapTitle = isAr ? "24 ولاية… قلب واحد ينبض" : lang === "fr" ? "24 gouvernorats, un seul cœur" : "24 governorates, one beating heart";
+  const mapDescription = isAr ? "خريطة تونس بنقاط مضيئة تمثل المدن الرئيسية في كل ولاية، من الشمال إلى الجنوب." : lang === "fr" ? "Une silhouette de la Tunisie avec les principales villes des 24 gouvernorats illuminées, du nord au sud." : "A silhouette of Tunisia with the main city in each of its 24 governorates illuminated, from north to south.";
   return <section id="regional-map" className="section bg-[#f3ebdd]">
     <div className="container">
-      <div className="eyebrow">{isAr ? "شبكة التوزيع" : lang === "fr" ? "Réseau & destinations" : "Network & destinations"}</div>
-      <h2 className="font-display text-[clamp(36px,4vw,54px)] mt-4">{title}</h2>
-      <p className="max-w-2xl mt-4 text-[#625f55] leading-8">{description}</p>
-      <div className="flex flex-wrap gap-3 mt-6 text-xs uppercase tracking-widest">
-        <span className="px-4 py-2 bg-[#123d2d] text-white">{tunisia ? "Tunisia · 24 governorates" : `Visitor region · ${country}`}</span>
-        <span className="px-4 py-2 border border-[#c6a46a] text-[#123d2d]">{tunisia ? "Local network view" : "Global map view"}</span>
+      <div className="eyebrow">{isAr ? "تونس في 24 نقطة مضيئة" : lang === "fr" ? "La Tunisie en 24 lumières" : "Tunisia · 24 illuminated cities"}</div>
+      <h2 className="font-display text-[clamp(36px,4vw,54px)] mt-4">{mapTitle}</h2>
+      <p className="max-w-2xl mt-4 text-[#625f55] leading-8">{mapDescription}</p>
+      <div className="regional-map-frame regional-map-silhouette mt-7">
+        <svg className="regional-pattern-defs" aria-hidden="true"><defs><pattern id="tunisia-hex-dots" width="18" height="16" patternUnits="userSpaceOnUse"><path d="M5 1.5 9 4v5l-4 2.5L1 9V4z M14 9.5l4 2.5v5l-4 2.5-4-2.5v-5z" fill="#171914"/></pattern></defs></svg>
+        {ready && geo ? <MapContainer center={center} zoom={6} minZoom={5.7} maxZoom={7} scrollWheelZoom={false} dragging={false} doubleClickZoom={false} zoomControl={false} attributionControl={false} className="regional-leaflet-map">
+          <GeoJSONLayer data={geo as never} style={() => ({ color:"#252820", weight:1.5, fillColor:"url(#tunisia-hex-dots)", fillOpacity:1, lineJoin:"round" })}/>
+          {capitals.map(([en,ar,lat,lon]) => <CircleMarker key={en} center={[lat,lon]} radius={5} pathOptions={{ color:"#fff7dc", weight:2, fillColor:"#e8b94f", fillOpacity:1, className:"tunisia-city-light" }}><Tooltip direction="top" offset={[0,-7]} opacity={1}>{lang === "ar" ? ar : en}</Tooltip></CircleMarker>)}
+        </MapContainer> : <div className="regional-map-loading">{isAr ? "جاري تحميل خريطة تونس…" : lang === "fr" ? "Chargement de la carte…" : "Loading Tunisia map…"}</div>}
+        <div className="regional-map-caption">{isAr ? "24 ولاية · 24 مدينة رئيسية" : lang === "fr" ? "24 gouvernorats · 24 villes principales" : "24 governorates · 24 main cities"}</div>
       </div>
-      <div className="regional-map-frame mt-7">
-        {ready ? <MapContainer key={country} center={center} zoom={zoom} scrollWheelZoom={false} className="regional-leaflet-map">
-          <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"/>
-          {tunisia && geo && <GeoJSONLayer data={geo as never} style={() => ({ color:"#c6a46a", weight:1.4, fillColor:"#123d2d", fillOpacity:.12 })}/>}
-          {tunisia ? capitals.map(([en,ar,lat,lon]) => <Marker key={en} position={[lat,lon]}><Popup><strong>{lang === "ar" ? ar : en}</strong><br/>NEFZAOUA DATES · Tunisia</Popup></Marker>) : <Marker position={center}><Popup>{country} · Visitor location by IP region</Popup></Marker>}
-        </MapContainer> : <div className="regional-map-loading">Loading regional map…</div>}
-      </div>
-      <p className="text-xs text-[#777267] mt-3">{isAr ? "تحديد البلد تقريبي ويعتمد على عنوان IP، ولا يعرض موقعك الدقيق." : "Country detection is approximate and based on IP address; your precise location is not displayed. Map data © OpenStreetMap contributors."}</p>
+      <p className="text-xs text-[#777267] mt-3">{isAr ? "النقاط المضيئة تمثل مراكز الولايات." : lang === "fr" ? "Chaque point lumineux représente le chef-lieu d’un gouvernorat." : "Each illuminated point represents a governorate capital. Map data: Tunisia governorates GeoJSON."}</p>
     </div>
   </section>;
 }
