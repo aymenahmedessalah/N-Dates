@@ -1,6 +1,6 @@
 "use client";
 
-type Lang = "en" | "fr" | "ar";
+type Lang = "tn" | "en" | "fr" | "ar";
 
 const cities = [
   ["Tunis","تونس",36.8065,10.1815],["Ariana","أريانة",36.8625,10.1956],["Ben Arous","بن عروس",36.7531,10.2189],["Manouba","منوبة",36.808,10.0972],
@@ -17,12 +17,12 @@ const cityPoint = (lat: number, lon: number) => ({
 });
 
 export default function RegionalMap({ lang = "ar" }: { lang?: Lang }) {
-  const isAr = lang === "ar";
-  const title = isAr ? "24 ولاية… قلب واحد ينبض" : lang === "fr" ? "24 gouvernorats, un seul cœur" : "24 governorates, one beating heart";
-  const description = isAr ? "خريطة تونس بنقاط مضيئة تمثل المدن الرئيسية في كل ولاية، من الشمال إلى الجنوب." : lang === "fr" ? "Une silhouette de la Tunisie avec les principales villes des 24 gouvernorats illuminées, du nord au sud." : "A silhouette of Tunisia with the main city in each of the 24 governorates illuminated, from north to south";
+  const isAr = lang === "ar" || lang === "tn";
+  const title = lang === "tn" ? "24 ولاية… قلب واحد ينبض" : isAr ? "24 ولاية… قلب واحد ينبض" : lang === "fr" ? "24 gouvernorats, un seul cœur" : "24 governorates, one beating heart";
+  const description = lang === "tn" ? "خريطة تونس فيها المدن الرئيسية متاع الولايات الـ24 من الشمال للجنوب." : isAr ? "خريطة تونس بنقاط مضيئة تمثل المدن الرئيسية في كل ولاية، من الشمال إلى الجنوب." : lang === "fr" ? "Une silhouette de la Tunisie avec les principales villes des 24 gouvernorats illuminées, du nord au sud." : "A silhouette of Tunisia with the main city in each of the 24 governorates illuminated, from north to south";
   return <section id="regional-map" className="section bg-[#f3ebdd]">
     <div className="container">
-      <div className="eyebrow">{isAr ? "تونس في 24 نقطة مضيئة" : lang === "fr" ? "La Tunisie en 24 lumières" : "Tunisia · 24 illuminated cities"}</div>
+      <div className="eyebrow">{isAr ? (lang === "tn" ? "تونس بـ24 ضوّ" : "تونس في 24 نقطة مضيئة") : lang === "fr" ? "La Tunisie en 24 lumières" : "Tunisia · 24 illuminated cities"}</div>
       <h2 className="font-display text-[clamp(36px,4vw,54px)] mt-4">{title}</h2>
       <p className="max-w-2xl mt-4 text-[#625f55] leading-8">{description}</p>
       <div className="regional-map-frame regional-map-silhouette mt-7">
