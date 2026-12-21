@@ -282,7 +282,7 @@ export default function Home() {
                     <span>{labels.protein}<b>2.45 g</b></span><span>{labels.potassium}<b>656 mg</b></span>
                   </div>
                   <p className="profile-heading">{labels.benefits}</p>
-                  <ul>{profile.benefits.map((item,i)=><li key={i}>{item}</li>)}</ul>
+                  <ul>{profile.benefits.map((item: string,i: number)=><li key={i}>{item}</li>)}</ul>
                   <p className="profile-text"><strong>{labels.usage}:</strong> {profile.usage}</p>
                   <p className="nutrition-note">{labels.disclaimer}</p>
                   <a className="image-credit" href={p.sourceUrl} target="_blank" rel="noreferrer">{p.source}</a>
