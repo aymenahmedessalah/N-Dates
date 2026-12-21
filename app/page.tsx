@@ -341,7 +341,7 @@ export default function Home() {
       <section id="story" className="section bg-[#f1eadf]">
         <div className="container story-grid">
           <div className="story-image"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Zones%20humides%20oasiennes%20de%20K%C3%A9bili%20sites%20Ramsar%20%281%29.jpg" alt="Oasis wetlands and date palm groves of Kebili, Nefzaoua" loading="lazy"/></div>
-          <div className="story-copy"><div className="eyebrow">{t.storyEyebrow}</div><h2>{t.storyTitle}</h2><p>{t.storyText}</p><div className="stat-row">{t.stats.map(([n,l])=><div className="stat" key={l}><strong>{n}</strong><span>{l}</span></div>)}</div></div>
+          <div className="story-copy"><div className="eyebrow">{t.storyEyebrow}</div><h2>{t.storyTitle}</h2><p>{t.storyText}</p><div className="stat-row">{t.stats.map(([n,l]: [string, string])=><div className="stat" key={l}><strong>{n}</strong><span>{l}</span></div>)}</div></div>
         </div>
       </section>
 
