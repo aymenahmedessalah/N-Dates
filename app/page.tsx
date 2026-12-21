@@ -172,7 +172,7 @@ export default function Home() {
           </a>
           <nav className="desktop-nav flex items-center gap-8">
             {t.nav.map((item, i) => <a key={item} className="text-[10px] tracking-[.12em] uppercase text-white/80 hover:text-[#d6b77f]" href={["#dates", "#story", "#quality", "#packaging"][i]}>{item}</a>)}
-            <a href="#quote" className="border border-[#c6a46a] px-5 py-3 text-[10px] tracking-[.12em] uppercase text-[#e4ca9b] hover:bg-[#c6a46a] hover:text-[#102d21]">{t.quote}</a>
+            <a href="#shop" className="header-cart-link" aria-label={`${shop.cart} (${cart.reduce((n,item)=>n+item.qty,0)})`}><span>{shop.cart}</span><b>{cart.reduce((n,item)=>n+item.qty,0)}</b></a><a href="#quote" className="header-quote-link">{t.quote}</a>
           </nav>
           <div className="flex items-center gap-3">
             <div className="flex gap-1 text-[10px] text-white/80">
@@ -181,7 +181,7 @@ export default function Home() {
             <button className="mobile-menu text-white" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu">{mobileOpen ? <X/> : <Menu/>}</button>
           </div>
         </div>
-        {mobileOpen && <div className="bg-[#102d21] px-6 py-5 flex flex-col gap-5 md:hidden">{t.nav.map((item,i)=><a key={item} onClick={()=>setMobileOpen(false)} href={["#dates","#story","#quality","#packaging"][i]} className="text-white text-xs uppercase tracking-widest">{item}</a>)}<a href="#quote" onClick={()=>setMobileOpen(false)} className="text-[#d6b77f] text-xs uppercase">{t.quote}</a></div>}
+        {mobileOpen && <div className="bg-[#102d21] px-6 py-5 flex flex-col gap-5 md:hidden">{t.nav.map((item,i)=><a key={item} onClick={()=>setMobileOpen(false)} href={["#dates","#story","#quality","#packaging"][i]} className="text-white text-xs uppercase tracking-widest">{item}</a>)}<a href="#shop" onClick={()=>setMobileOpen(false)} className="text-white text-xs uppercase tracking-widest">{shop.cart} ({cart.reduce((n,item)=>n+item.qty,0)})</a><a href="#quote" onClick={()=>setMobileOpen(false)} className="text-[#d6b77f] text-xs uppercase">{t.quote}</a></div>}
       </header>
 
       <section className="hero">
@@ -218,7 +218,7 @@ export default function Home() {
                     <div className="field"><label>{shop.size}</label><select aria-label={shop.size + " " + t.varieties[p.key][0]} value={packSizes[p.key] || 5} onChange={e=>setPackSizes(current=>({...current,[p.key]:Number(e.target.value)}))}>{[5,10,15,20].map(v=><option key={v} value={v}>{v} kg</option>)}</select></div>
                     <button type="button" className="btn btn-dark !px-4 !py-[13px] !text-[9px]" onClick={()=>addToCart(p.key)}>{shop.add}</button>
                   </div>
-                  <div className="product-meta"><span>{rtl ? "للبيع بالجملة والتجزئة" : lang==="fr" ? "Gros & détail" : "Wholesale & retail"}</span><span>5–20 KG</span></div>
+                  <div className="product-meta"><span>{rtl ? "علب مختارة بعناية" : lang==="fr" ? "Conditionnement soigné" : "Carefully packed cartons"}</span><span>5–20 KG</span></div>
                   <button className="product-details-toggle" type="button" aria-expanded={expandedProduct===p.key} onClick={()=>setExpandedProduct(expandedProduct===p.key ? null : p.key)}>{expandedProduct===p.key ? (rtl ? "إخفاء التفاصيل −" : lang==="fr" ? "Masquer −" : "Hide details −") : (rtl ? "اكتشف الصنف +" : lang==="fr" ? "Découvrir +" : "Discover this date +")}</button>
                 </div>
                 {expandedProduct===p.key && <div className="product-profile">
@@ -246,12 +246,12 @@ export default function Home() {
           <div className="section-head"><div><div className="eyebrow">{shop.shop}</div><h2>{shop.cart}</h2></div><p>{shop.shopIntro}</p></div>
           <div className="cart-panel">
             {cart.length === 0 ? <p className="cart-empty">{shop.empty}</p> : <div className="cart-lines">{cart.map((item,index)=><div className="cart-line" key={item.productKey + "-" + item.size}><div><strong>{t.varieties[item.productKey][0]}</strong><span>{item.size} kg · {shop.weight}</span></div><div className="cart-controls"><button type="button" aria-label="Decrease quantity" onClick={()=>updateCartQty(index,-1)}>−</button><b>{item.qty}</b><button type="button" aria-label="Increase quantity" onClick={()=>updateCartQty(index,1)}>+</button><button type="button" className="cart-remove" onClick={()=>setCart(current=>current.filter((_,i)=>i!==index))}>{shop.remove}</button></div></div>)}</div>}
-            <div className="cart-summary">
-              <div><span>{shop.weight}</span><strong>{totalWeight} kg</strong></div>
+            <div className={`cart-summary ${cart.length === 0 ? "cart-summary-empty" : ""}`}>
+              {cart.length > 0 && <><div><span>{shop.weight}</span><strong>{totalWeight} kg</strong></div>
               <div><span>{shop.rate}</span><strong>{pricePerKg} {currency}</strong></div>
               <div><span>{shop.reference}</span><del>{referenceTotal.toFixed(1)} {currency}</del></div>
               <div><span>{shop.discount}</span><strong>{discountPercent}%</strong></div>
-              <div className="cart-grand-total"><span>{shop.subtotal}</span><strong>{orderTotal.toFixed(1)} {currency}</strong></div>
+              <div className="cart-grand-total"><span>{shop.subtotal}</span><strong>{orderTotal.toFixed(1)} {currency}</strong></div></>}
             </div>
             <div className="field mt-5"><label>{shop.packaging}</label><select value={packaging} onChange={e=>setPackaging(e.target.value)}><option value="standard">{shop.standard}</option><option value="shrink">{shop.shrink}</option><option value="secure">{shop.secure}</option></select><p className="form-note">{shop.packagingNote}</p></div>
             <p className="form-note mt-4">{shop.tier}</p>
@@ -321,7 +321,7 @@ export default function Home() {
               <div className="field full"><label>{t.notes}</label><textarea rows={3} value={notes} onChange={e=>setNotes(e.target.value)} placeholder={t.notesPlaceholder}/></div>
             </div>
             <div className="quote-total"><span className="text-[10px] uppercase tracking-widest">{t.totalWeight}</span><strong>{weight.toLocaleString()} KG</strong></div>
-            <button className="btn btn-dark w-full" type="submit">{t.submit}<ArrowRight size={15}/></button>
+            <button className="btn btn-dark w-full" type="submit">{lang === "ar" ? "نسخ طلب عرض السعر" : lang === "fr" ? "Copier la demande de devis" : "Copy quote request"}<ArrowRight size={15}/></button>
             <p className="form-note">{t.quoteHint}</p>
             {notice && <div role="status" className="mt-4 p-4 bg-[#edf3ed] text-[#234a32] text-xs leading-6 whitespace-pre-wrap">{notice}</div>}
           </form>
