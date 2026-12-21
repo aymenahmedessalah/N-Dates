@@ -5,6 +5,9 @@ import { ArrowDownRight, ArrowRight, Globe2, Menu, X } from "lucide-react";
 import RegionalMap from "@/components/RegionalMap";
 
 type Lang = "tn" | "ar" | "fr" | "en";
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const copy: Record<Lang, any> = {
   en: {
     nav: ["Our dates", "Our story", "Quality", "Packaging"],
@@ -101,6 +104,7 @@ const products = [
   { key: 2, image: "https://commons.wikimedia.org/wiki/Special:FilePath/Dattes%20Kenta.JPG", alt: "Kenta Tunisian dates", source: "Wikimedia Commons · Madhif", sourceUrl: "https://commons.wikimedia.org/wiki/File:Dattes_Kenta.JPG" }
 ];
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const shopCopy: Record<Lang, any> = {
   en: { shop: "Shop now", shopIntro: "Choose your variety, add cartons to your basket and see your total instantly.", add: "Add to cart", size: "Carton size", cart: "Your basket", empty: "Your basket is empty. Add a carton from one of the varieties above.", weight: "Net date weight", rate: "Price per kg", subtotal: "Estimated total", reference: "Reference price", discount: "Saving", packaging: "Packaging preference", standard: "Standard packaging", shrink: "Shrink wrap", secure: "Secure packaging", packagingNote: "Any additional packaging cost will be confirmed before order acceptance.", wholesale: "Looking for wholesale quantities? Request a quote here.", remove: "Remove", send: "Copy order request", copied: "Order details copied. Send them to NEFZAOUA DATES to confirm availability and delivery.", tier: "Price per kg is based on the total net weight in your basket. Final order confirmation is required; online payment is not enabled yet." },
   fr: { shop: "Acheter maintenant", shopIntro: "Choisissez votre variété, ajoutez des cartons au panier et consultez le total instantanément.", add: "Ajouter au panier", size: "Format du carton", cart: "Votre panier", empty: "Votre panier est vide. Ajoutez un carton parmi les variétés ci-dessus.", weight: "Poids net des dattes", rate: "Prix au kg", subtotal: "Total estimatif", reference: "Prix de référence", discount: "Économie", packaging: "Préférence d’emballage", standard: "Emballage standard", shrink: "Film rétractable", secure: "Emballage sécurisé", packagingNote: "Tout coût supplémentaire d’emballage sera confirmé avant acceptation de la commande.", wholesale: "Vous recherchez des quantités commerciales ? Demandez un devis ici.", remove: "Retirer", send: "Copier la demande", copied: "Les détails de la commande ont été copiés. Envoyez-les à NEFZAOUA DATES pour confirmer la disponibilité et la livraison.", tier: "Le prix au kg dépend du poids net total de votre panier. La commande doit être confirmée ; le paiement en ligne n’est pas encore activé." },
@@ -119,6 +123,7 @@ shopCopy.tn = {
   tier: "سوم الكيلو يتحسب على الوزن الصافي الجملي متاع السلة. الطلبية يلزمها تأكيد؛ الخلاص أونلاين موش مفعّل توّة."
 };
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const productProfiles: any[] = [
   {
     ar: { texture: "لون ذهبي شبه شفاف، قوام طري ومذاق متوازن.", benefits: ["مصدر للطاقة من السكريات الطبيعية.", "الألياف الغذائية تساهم في دعم انتظام الهضم.", "يوفر البوتاسيوم والمغنيسيوم."], usage: "مناسب للاستهلاك اليومي، الضيافة والتقديم الفاخر." },
