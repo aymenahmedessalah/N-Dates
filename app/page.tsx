@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowDownRight, ArrowRight, Globe2, Menu, X } from "lucide-react";
 import RegionalMap from "@/components/RegionalMap";
 
@@ -162,7 +162,7 @@ export default function Home() {
   const [cartNotice, setCartNotice] = useState("");
   const [country, setCountry] = useState("");
   const [variety, setVariety] = useState("");
-  const [size, setSize] = useState("10");
+  const [size, setSize] = useState("20");
   const [cartons, setCartons] = useState(10);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -170,8 +170,13 @@ export default function Home() {
   const [notes, setNotes] = useState("");
   const [notice, setNotice] = useState("");
   const t = copy[lang];
-  const weight = useMemo(() => Number(size) * Math.max(1, Number(cartons) || 1), [size, cartons]);
+  const minimumCartons = Math.ceil(200 / Number(size));
+  const weight = useMemo(() => Number(size) * Math.max(minimumCartons, Number(cartons) || minimumCartons), [size, cartons, minimumCartons]);
   const rtl = lang === "ar" || lang === "tn";
+  useEffect(() => {
+    document.documentElement.lang = lang === "tn" ? "ar-TN" : lang;
+    document.documentElement.dir = rtl ? "rtl" : "ltr";
+  }, [lang, rtl]);
   const shop = shopCopy[lang];
   const totalWeight = cart.reduce((sum, item) => sum + item.size * item.qty, 0);
   const pricePerKg = totalWeight >= 20 ? 8 : totalWeight > 10 ? 12 : 15;
@@ -348,7 +353,7 @@ export default function Home() {
       <section id="quality" className="quality-band">
         <div className="container">
           <div className="eyebrow">{t.qualityEyebrow}</div><h2 className="font-display text-[clamp(38px,4vw,54px)] mt-4">{t.qualityTitle}</h2>
-          <div className="quality-grid">{t.quality.map(([n,h,p])=><div className="quality-item" key={n}><div className="number">{n}</div><h3>{h}</h3><p>{p}</p></div>)}</div>
+          <div className="quality-grid">{t.quality.map(([n,h,p]: [string, string, string])=><div className="quality-item" key={n}><div className="number">{n}</div><h3>{h}</h3><p>{p}</p></div>)}</div>
         </div>
       </section>
 
@@ -367,8 +372,8 @@ export default function Home() {
               <div className="field"><label>{t.email}</label><input required type="email" value={email} onChange={e=>setEmail(e.target.value)}/></div>
               <div className="field"><label>{t.country}</label><input required value={country} onChange={e=>setCountry(e.target.value)} placeholder={t.selectCountry}/></div>
               <div className="field"><label>{t.variety}</label><select required value={variety} onChange={e=>setVariety(e.target.value)}><option value="">{t.chooseVariety}</option><option>Deglet Nour</option><option>Allig</option><option>Kenta</option><option>Mixed selection</option></select></div>
-              <div className="field"><label>{t.size}</label><select value={size} onChange={e=>setSize(e.target.value)}>{["5","10","15","20"].map(v=><option key={v} value={v}>{v} KG</option>)}</select></div>
-              <div className="field full"><label>{t.cartons}</label><input type="number" min="1" max="100000" value={cartons} onChange={e=>setCartons(Math.max(1,Number(e.target.value)))}/></div>
+              <div className="field"><label>{t.size}</label><select value={size} onChange={e=>{const nextSize=e.target.value;setSize(nextSize);setCartons(current=>Math.max(current,Math.ceil(200/Number(nextSize))));}}>{["5","10","15","20"].map(v=><option key={v} value={v}>{v} KG</option>)}</select></div>
+              <div className="field full"><label>{t.cartons}</label><input type="number" min={minimumCartons} max="100000" value={Math.max(minimumCartons,cartons)} onChange={e=>setCartons(Math.max(minimumCartons,Number(e.target.value)||minimumCartons))}/></div>
               <div className="field full"><label>{t.notes}</label><textarea rows={3} value={notes} onChange={e=>setNotes(e.target.value)} placeholder={t.notesPlaceholder}/></div>
             </div>
             <div className="quote-total"><span className="text-[10px] uppercase tracking-widest">{t.totalWeight}</span><strong>{weight.toLocaleString()} KG</strong></div>
