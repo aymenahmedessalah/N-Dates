@@ -170,3 +170,14 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 @media(max-width:850px){.header-quote-link{padding:11px 13px;font-size:9px}.hero{min-height:680px}.product-image{height:250px}}
 @media(max-width:560px){.hero{min-height:690px}.hero-content{padding-top:125px;padding-bottom:90px}.hero h1{font-size:clamp(48px,14vw,62px)}.product-image{height:245px}.product-info>p{min-height:0}.product-info .grid{grid-template-columns:1fr}.product-info .btn{width:100%}.header-cart-link{font-size:9px}.header-cart-link b{min-width:20px;height:20px}.cart-panel{padding:20px 16px}.cart-summary{padding:16px}.wholesale-cta{padding:21px 18px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Instant, dependency-free Tunisia map */
+.regional-map-silhouette{display:flex;align-items:center;justify-content:center;min-height:590px;height:590px;background:#fff;position:relative;overflow:hidden;border:1px solid #ded8cc}
+.tunisia-static-map{height:94%;width:min(100%,420px);position:relative;z-index:1;overflow:visible}
+.tunisia-country-shape{fill:url(#tunisia-hex-dots);stroke:#252820;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.tunisia-city-point{cursor:default}
+.city-halo{fill:#e8b94f;opacity:.28;filter:url(#city-glow);animation:city-pulse 2.2s ease-in-out infinite}
+.city-core{fill:#dcae43;stroke:#fff8df;stroke-width:2}
+.regional-map-caption{z-index:2}
+@media(max-width:640px){.regional-map-silhouette{min-height:440px;height:440px}.tunisia-static-map{height:94%;width:min(100%,330px)}}
