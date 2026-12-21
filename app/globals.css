@@ -181,3 +181,8 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 .city-core{fill:#dcae43;stroke:#fff8df;stroke-width:2}
 .regional-map-caption{z-index:2}
 @media(max-width:640px){.regional-map-silhouette{min-height:440px;height:440px}.tunisia-static-map{height:94%;width:min(100%,330px)}}
+
+
+/* Keep the supplied Tunisia map transparent so the page background shows through. */
+.regional-map-frame,.regional-map-silhouette{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+.regional-map-silhouette:before{display:none}
