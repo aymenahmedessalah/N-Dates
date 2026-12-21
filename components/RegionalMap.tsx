@@ -3,7 +3,7 @@
 type Lang = "tn" | "en" | "fr" | "ar";
 
 const cities = [
-  ["Tunis","تونس",36.8065,10.1815],["Ariana","أريانة",36.8625,10.1956],["Ben Arous","بن عروس",36.7531,10.2189],["Manouba","منوبة",36.808,10.0972],
+  ["Greater Tunis","تونس الكبرى",36.8065,10.1815],
   ["Nabeul","نابل",36.4513,10.7357],["Zaghouan","زغوان",36.4029,10.1429],["Bizerte","بنزرت",37.2744,9.8739],["Béja","باجة",36.7256,9.1817],
   ["Jendouba","جندوبة",36.5011,8.7802],["Le Kef","الكاف",36.1742,8.7049],["Siliana","سليانة",36.08497,9.37082],["Kairouan","القيروان",35.6781,10.0963],
   ["Kasserine","القصرين",35.1676,8.8365],["Sidi Bouzid","سيدي بوزيد",35.0382,9.4849],["Sousse","سوسة",35.8256,10.63699],["Monastir","المنستير",35.7643,10.8113],
@@ -21,7 +21,7 @@ const tunisiaOutline = "M159,6 L149,10 L146,8 L141,13 L135,13 L135,11 L132,13 L1
 export default function RegionalMap({ lang = "ar" }: { lang?: Lang }) {
   const isAr = lang === "ar" || lang === "tn";
   const title = lang === "tn" ? "24 ولاية… قلب واحد ينبض" : isAr ? "24 ولاية… قلب واحد ينبض" : lang === "fr" ? "24 gouvernorats, un seul cœur" : "24 governorates, one beating heart";
-  const description = lang === "tn" ? "خريطة تونس فيها المدن الرئيسية متاع الولايات الـ24 من الشمال للجنوب." : isAr ? "خريطة تونس بنقاط مضيئة تمثل المدن الرئيسية في كل ولاية، من الشمال إلى الجنوب." : lang === "fr" ? "Une silhouette de la Tunisie avec les principales villes des 24 gouvernorats illuminées, du nord au sud." : "A silhouette of Tunisia with the main city in each of the 24 governorates illuminated, from north to south.";
+  const description = lang === "tn" ? "خريطة تونس فيها مراكز الولايات الكل، مع تجميع تونس وأريانة وبن عروس ومنوبة في نقطة تونس الكبرى." : isAr ? "خريطة تونس بنقاط مضيئة تمثل مراكز الولايات، مع تجميع تونس وأريانة وبن عروس ومنوبة في نقطة واحدة لتونس الكبرى." : lang === "fr" ? "Une silhouette de la Tunisie avec les principales villes des 24 gouvernorats illuminées, du nord au sud." : "A silhouette of Tunisia with the main city in each of the 21 illuminated regional hubs, with Greater Tunis grouped as one, from north to south.";
   return <section id="regional-map" className="section bg-[#f3ebdd]">
     <div className="container">
       <div className="eyebrow">{isAr ? (lang === "tn" ? "تونس بـ24 ضوّ" : "تونس في 24 نقطة مضيئة") : lang === "fr" ? "La Tunisie en 24 lumières" : "Tunisia · 24 illuminated cities"}</div>
@@ -41,9 +41,9 @@ export default function RegionalMap({ lang = "ar" }: { lang?: Lang }) {
           <path d="M268 225 L264 223 L257 228 L257 232 L253 235 L249 236 L249 234 L247 236 L245 232 L243 236 L241 234 L240 238 L242 235 L244 239 L251 240 L253 238 L254 239 L254 237 L258 239 L259 235 L261 237 L262 234 Z" fill="url(#tunisia-hex-dots)" stroke="#171914" strokeWidth="1"/>
           {cities.map(([en, ar, lat, lon]) => { const point = cityPoint(lat, lon); return <g key={en} className="tunisia-city-point" transform={`translate(${point.x} ${point.y})`}><circle r="8" className="city-halo"/><circle r="3.8" className="city-core"/><title>{isAr ? ar : en}</title></g>; })}
         </svg>
-        <div className="regional-map-caption">{isAr ? "24 ولاية · 24 مدينة رئيسية" : lang === "fr" ? "24 gouvernorats · 24 villes principales" : "24 governorates · 24 main cities"}</div>
+        <div className="regional-map-caption">{isAr ? "24 ولاية · تونس الكبرى + 20 نقطة جهوية" : lang === "fr" ? "24 gouvernorats · Grand Tunis + 20 autres points" : "24 governorates · Greater Tunis + 20 other points"}</div>
       </div>
-      <p className="text-xs text-[#777267] mt-3">{isAr ? "النقاط المضيئة تمثل مراكز الولايات." : lang === "fr" ? "Chaque point lumineux représente le chef-lieu d’un gouvernorat." : "Each illuminated point represents a governorate capital."}</p>
+      <p className="text-xs text-[#777267] mt-3">{isAr ? "تونس وأريانة وبن عروس ومنوبة ممثلة بنقطة واحدة: تونس الكبرى." : lang === "fr" ? "Tunis, Ariana, Ben Arous et Manouba sont regroupés sous un seul point : le Grand Tunis." : "Tunis, Ariana, Ben Arous and Manouba are grouped into one Greater Tunis marker."}</p>
     </div>
   </section>;
 }
