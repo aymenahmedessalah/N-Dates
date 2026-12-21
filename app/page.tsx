@@ -9,6 +9,7 @@ type Lang = "tn" | "ar" | "fr" | "en";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const copy: Record<Lang, any> = {
+  tn: {},
   en: {
     nav: ["Our dates", "Our story", "Quality", "Packaging"],
     eyebrow: "From the heart of Tunisia",
