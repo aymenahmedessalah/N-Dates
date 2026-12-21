@@ -222,7 +222,7 @@ export default function Home() {
             <span className="leading-tight"><strong className="block text-[13px] tracking-[.2em]">NEFZAOUA</strong><small className="block text-[9px] tracking-[.34em] text-[#d7bd8d] mt-1">DATES · TUNISIA</small></span>
           </a>
           <nav className="desktop-nav flex items-center gap-8">
-            {t.nav.map((item, i) => <a key={item} className="text-[10px] tracking-[.12em] uppercase text-white/80 hover:text-[#d6b77f]" href={["#dates", "#story", "#quality", "#packaging"][i]}>{item}</a>)}
+            {t.nav.map((item: string, i: number) => <a key={item} className="text-[10px] tracking-[.12em] uppercase text-white/80 hover:text-[#d6b77f]" href={["#dates", "#story", "#quality", "#packaging"][i]}>{item}</a>)}
             <a href="#shop" className="header-cart-link" aria-label={`${shop.cart} (${cart.reduce((n,item)=>n+item.qty,0)})`}><span>{shop.cart}</span><b>{cart.reduce((n,item)=>n+item.qty,0)}</b></a><a href="#quote" className="header-quote-link">{t.quote}</a>
           </nav>
           <div className="flex items-center gap-3">
@@ -232,7 +232,7 @@ export default function Home() {
             <button className="mobile-menu text-white" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu">{mobileOpen ? <X/> : <Menu/>}</button>
           </div>
         </div>
-        {mobileOpen && <div className="bg-[#102d21] px-6 py-5 flex flex-col gap-5 md:hidden">{t.nav.map((item,i)=><a key={item} onClick={()=>setMobileOpen(false)} href={["#dates","#story","#quality","#packaging"][i]} className="text-white text-xs uppercase tracking-widest">{item}</a>)}<a href="#shop" onClick={()=>setMobileOpen(false)} className="text-white text-xs uppercase tracking-widest">{shop.cart} ({cart.reduce((n,item)=>n+item.qty,0)})</a><a href="#quote" onClick={()=>setMobileOpen(false)} className="text-[#d6b77f] text-xs uppercase">{t.quote}</a></div>}
+        {mobileOpen && <div className="bg-[#102d21] px-6 py-5 flex flex-col gap-5 md:hidden">{t.nav.map((item: string,i: number)=><a key={item} onClick={()=>setMobileOpen(false)} href={["#dates","#story","#quality","#packaging"][i]} className="text-white text-xs uppercase tracking-widest">{item}</a>)}<a href="#shop" onClick={()=>setMobileOpen(false)} className="text-white text-xs uppercase tracking-widest">{shop.cart} ({cart.reduce((n,item)=>n+item.qty,0)})</a><a href="#quote" onClick={()=>setMobileOpen(false)} className="text-[#d6b77f] text-xs uppercase">{t.quote}</a></div>}
       </header>
 
       <section className="hero">
