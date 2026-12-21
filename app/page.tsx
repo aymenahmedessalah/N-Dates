@@ -4,8 +4,8 @@ import { useMemo, useState } from "react";
 import { ArrowDownRight, ArrowRight, Globe2, Menu, X } from "lucide-react";
 import RegionalMap from "@/components/RegionalMap";
 
-type Lang = "en" | "fr" | "ar";
-const copy = {
+type Lang = "tn" | "ar" | "fr" | "en";
+const copy: Record<Lang, any> = {
   en: {
     nav: ["Our dates", "Our story", "Quality", "Packaging"],
     eyebrow: "From the heart of Tunisia",
@@ -71,19 +71,55 @@ const copy = {
   }
 };
 
+copy.tn = {
+  ...copy.ar,
+  nav: ["التمور متاعنا", "حكايتنا", "الجودة", "التعليب"],
+  eyebrow: "من ڨلب تونس", titleA: "مذاق", titleB: "الواحة.",
+  intro: "تمور تونسية مختارة بعناية، نحضّروها ونعلّبوها باش توصلكم وين ما كنتوا.",
+  explore: "اكتشف تمورنا", quote: "اطلب عرض أسعار للكميات التجارية",
+  productsEyebrow: "اختياراتنا", productsTitle: "خير التمر من أرضنا.", productsIntro: "أصناف تونسية مختارة من أجود التمور، محضّرة للناس اللي تحب الجودة وللأسواق العالمية.",
+  varieties: [
+    ["دقلة نور", "تمر ذهبي وشفاف بطبيعته، معروف بلي هو ملك التمور.", "الصنف المميّز"],
+    ["العليق", "تمر غامق، طري ومذاقو غني.", "صنف تقليدي"],
+    ["الكنتة", "تمر تونسي ذهبي بحلاوة خفيفة.", "اختيار موسمي"]
+  ],
+  storyEyebrow: "جذورنا في نفزاوة", storyTitle: "من أرض الواحات يجي أحلى الخير.",
+  storyText: "في الجنوب التونسي، نفزاوة معروفة بواحات النخيل وبخبرة أجيال في زراعة التمور. NEFZAOUA DATES تجيبلكم الحكاية هاذي في تجربة عصرية، باختيار مدروس ومواصفات واضحة وتعليب يحافظ على المنتوج في الطريق.",
+  stats: [["01", "أصل تونسي"], ["05–20 كغ", "علب للتصدير"], ["كميات كبيرة", "خدمة تجارية"]],
+  qualityEyebrow: "وعدنا ليكم", qualityTitle: "الجودة في كل تفصيل.",
+  quality: [["01", "اختيار بعناية", "نختاروا التمور حسب الصنف والمظهر والحجم والدرجة المتفق عليها."], ["02", "تعليب يشرّف", "تغليف داخلي صالح لملامسة الغذاء وعلب كرتون متينة حسب الطلب."], ["03", "تتبّع الدفعات", "كل دفعة عندها بيانات تعريف وتعليب حسب مواصفات المنتوج النهائية."]],
+  packEyebrow: "جاهزة للطريق", packTitle: "تعليب يليق بتمورنا.", packText: "تقديم أنيق واحترافي لشركائنا. أحجام العلب مناسبة للكميات التجارية والتصدير، وتفاصيل التعليب نتفقوا عليها مع كل طلبية.",
+  quoteEyebrow: "خلّينا نخدموا مع بعضنا", quoteTitle: "قلّنا شنوة يحتاج سوقك.", quoteText: "اختار بلد التوصيل والصنف والكمية، ونحضّرولك عرض أسعار على قياس طلبك.",
+  country: "بلد التوصيل", selectCountry: "اختار البلد", variety: "صنف التمور", chooseVariety: "اختار الصنف", size: "حجم العلبة", cartons: "عدد العلب", name: "اسمك", email: "البريد الإلكتروني المهني", company: "الشركة", notes: "طلبات إضافية", notesPlaceholder: "الحجم، التعليب، وقت التوصيل اللي يناسبك…", totalWeight: "الوزن الجملي التقريبي", submit: "حضّر طلب عرض الأسعار", quoteHint: "الأسعار موش معروضة للعموم. السعر النهائي يتحدّد حسب الصنف والجودة والكمية والتعليب وبلد التوصيل.",
+  footerText: "تمور تونسية مختارة بعناية ومحضّرة لشركائنا في التجارة من تونس للعالم.", quickLinks: "اكتشف", contact: "طلبات الكميات التجارية", rights: "كل الحقوق محفوظة.",
+  copied: "نسخنالك طلب عرض الأسعار. الصقو في إيميل ولا رسالة وابعتو لينا.", copyFail: "انسخ تفاصيل الطلب وابعثهالنا في رسالة."
+};
+
 const products = [
   { key: 0, image: "https://commons.wikimedia.org/wiki/Special:FilePath/Dattes%20deglet%20from%20Biskra.jpg", alt: "Tunisian Deglet Nour dates from Kebili", source: "Wikimedia Commons · M. Dhifallah", sourceUrl: "https://commons.wikimedia.org/wiki/File:Dattes_deglet_from_Biskra.jpg" },
   { key: 1, image: "https://www.thehouseofdates.com/site/wp-content/uploads/2016/09/alig-1.jpg", alt: "Allig Tunisian dates, dark mahogany colour", source: "House of Dates Tunisia", sourceUrl: "https://www.thehouseofdates.com/site/varieties/" },
   { key: 2, image: "https://commons.wikimedia.org/wiki/Special:FilePath/Dattes%20Kenta.JPG", alt: "Kenta Tunisian dates", source: "Wikimedia Commons · Madhif", sourceUrl: "https://commons.wikimedia.org/wiki/File:Dattes_Kenta.JPG" }
 ];
 
-const shopCopy = {
+const shopCopy: Record<Lang, any> = {
   en: { shop: "Shop now", shopIntro: "Choose your variety, add cartons to your basket and see your total instantly.", add: "Add to cart", size: "Carton size", cart: "Your basket", empty: "Your basket is empty. Add a carton from one of the varieties above.", weight: "Net date weight", rate: "Price per kg", subtotal: "Estimated total", reference: "Reference price", discount: "Saving", packaging: "Packaging preference", standard: "Standard packaging", shrink: "Shrink wrap", secure: "Secure packaging", packagingNote: "Any additional packaging cost will be confirmed before order acceptance.", wholesale: "Looking for wholesale quantities? Request a quote here.", remove: "Remove", send: "Copy order request", copied: "Order details copied. Send them to NEFZAOUA DATES to confirm availability and delivery.", tier: "Price per kg is based on the total net weight in your basket. Final order confirmation is required; online payment is not enabled yet." },
   fr: { shop: "Acheter maintenant", shopIntro: "Choisissez votre variété, ajoutez des cartons au panier et consultez le total instantanément.", add: "Ajouter au panier", size: "Format du carton", cart: "Votre panier", empty: "Votre panier est vide. Ajoutez un carton parmi les variétés ci-dessus.", weight: "Poids net des dattes", rate: "Prix au kg", subtotal: "Total estimatif", reference: "Prix de référence", discount: "Économie", packaging: "Préférence d’emballage", standard: "Emballage standard", shrink: "Film rétractable", secure: "Emballage sécurisé", packagingNote: "Tout coût supplémentaire d’emballage sera confirmé avant acceptation de la commande.", wholesale: "Vous recherchez des quantités commerciales ? Demandez un devis ici.", remove: "Retirer", send: "Copier la demande", copied: "Les détails de la commande ont été copiés. Envoyez-les à NEFZAOUA DATES pour confirmer la disponibilité et la livraison.", tier: "Le prix au kg dépend du poids net total de votre panier. La commande doit être confirmée ; le paiement en ligne n’est pas encore activé." },
   ar: { shop: "اطلب الآن", shopIntro: "اختر صنف التمور وحجم العلبة وأضفها إلى السلة لمشاهدة المجموع مباشرة.", add: "أضف إلى السلة", size: "وزن العلبة", cart: "سلة مشترياتك", empty: "السلة فارغة. أضف علبة من أحد الأصناف أعلاه.", weight: "الوزن الصافي للتمور", rate: "السعر للكيلوغرام", subtotal: "المجموع التقديري", reference: "السعر المرجعي", discount: "التوفير", packaging: "اختيار التغليف", standard: "التغليف العادي", shrink: "التغليف الحراري", secure: "التغليف الآمن", packagingNote: "يتم تأكيد أي تكلفة إضافية للتغليف قبل قبول الطلب.", wholesale: "تريد كميات تجارية؟ اطلب من هنا", remove: "حذف", send: "نسخ طلب الشراء", copied: "تم نسخ تفاصيل الطلب. أرسلها إلى NEFZAOUA DATES لتأكيد التوفر والتوصيل.", tier: "يُحسب سعر الكيلوغرام حسب الوزن الصافي الإجمالي في السلة. يلزم تأكيد الطلب؛ الدفع الإلكتروني غير متاح حالياً." }
 };
 
-const productProfiles = [
+shopCopy.tn = {
+  ...shopCopy.ar,
+  shop: "اطلب توّة", shopIntro: "اختار الصنف وحجم العلبة، زيدها للسلة وشوف المجموع في الحين.",
+  add: "زيد للسلة", size: "حجم العلبة", cart: "السلة متاعك", empty: "السلة مازالت فارغة. اختار علبة من الأصناف اللي فوق.",
+  weight: "الوزن الصافي للتمر", rate: "السوم للكيلو", subtotal: "المجموع التقريبي", reference: "السوم قبل التخفيض", discount: "قدّاش وفّرت",
+  packaging: "اختار التعليب", standard: "تعليب عادي", shrink: "تعليب حراري", secure: "تعليب آمن",
+  packagingNote: "كان فما معلوم إضافي للتعليب، نأكدوهولك قبل ما نقبلوا الطلبية.",
+  wholesale: "تحب كميات تجارية؟ اطلب من غادي.", remove: "فسخ", send: "انسخ طلب الشراء",
+  copied: "نسخنالك تفاصيل الطلبية. ابعثهالنا باش نأكدولك التوفّر والتوصيل.",
+  tier: "سوم الكيلو يتحسب على الوزن الصافي الجملي متاع السلة. الطلبية يلزمها تأكيد؛ الخلاص أونلاين موش مفعّل توّة."
+};
+
+const productProfiles: any[] = [
   {
     ar: { texture: "لون ذهبي شبه شفاف، قوام طري ومذاق متوازن.", benefits: ["مصدر للطاقة من السكريات الطبيعية.", "الألياف الغذائية تساهم في دعم انتظام الهضم.", "يوفر البوتاسيوم والمغنيسيوم."], usage: "مناسب للاستهلاك اليومي، الضيافة والتقديم الفاخر." },
     fr: { texture: "Teinte blonde translucide, chair tendre et saveur équilibrée.", benefits: ["Apporte de l’énergie grâce à ses glucides naturels.", "Les fibres contribuent au fonctionnement normal de la digestion.", "Apporte notamment du potassium et du magnésium."], usage: "Pour la consommation quotidienne, l’accueil et les présentations premium." },
@@ -100,9 +136,17 @@ const productProfiles = [
     en: { texture: "Light golden colour, semi-soft texture and a gentler sweetness.", benefits: ["A source of naturally occurring carbohydrates and energy.", "Contains dietary fibre.", "Provides minerals including potassium."], usage: "For everyday snacking, serving with coffee or in desserts." }
   }
 ];
+productProfiles.forEach((profile) => {
+  profile.tn = {
+    ...profile.ar,
+    texture: "لون وقوام ومذاق يميّزوا الصنف هذا.",
+    benefits: ["يعطي طاقة من السكريات الطبيعية.", "فيه ألياف غذائية.", "يوفّر معادن من بينها البوتاسيوم."],
+    usage: "ينجم يتاكل وحدو، مع القهوة ولا يدخل في وصفات الحلويات."
+  };
+});
 
 export default function Home() {
-  const [lang, setLang] = useState<Lang>("en");
+  const [lang, setLang] = useState<Lang>("tn");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [expandedProduct, setExpandedProduct] = useState<number | null>(null);
   const [cart, setCart] = useState<{ productKey: number; size: number; qty: number }[]>([]);
@@ -120,14 +164,14 @@ export default function Home() {
   const [notice, setNotice] = useState("");
   const t = copy[lang];
   const weight = useMemo(() => Number(size) * Math.max(1, Number(cartons) || 1), [size, cartons]);
-  const rtl = lang === "ar";
+  const rtl = lang === "ar" || lang === "tn";
   const shop = shopCopy[lang];
   const totalWeight = cart.reduce((sum, item) => sum + item.size * item.qty, 0);
   const pricePerKg = totalWeight >= 20 ? 8 : totalWeight > 10 ? 12 : 15;
   const orderTotal = Math.round(totalWeight * pricePerKg * 10) / 10;
   const referenceTotal = Math.round(orderTotal * 1.3 * 10) / 10;
   const discountPercent = referenceTotal > 0 ? Math.round((1 - orderTotal / referenceTotal) * 100) : 0;
-  const currency = lang === "ar" ? "د.ت" : "TND";
+  const currency = (lang === "ar" || lang === "tn") ? "د.ت" : "TND";
   function addToCart(productKey: number) {
     const selectedSize = packSizes[productKey] || 5;
     setCart(current => {
@@ -176,7 +220,7 @@ export default function Home() {
           </nav>
           <div className="flex items-center gap-3">
             <div className="flex gap-1 text-[10px] text-white/80">
-              {(["en","fr","ar"] as Lang[]).map(l => <button key={l} onClick={() => setLang(l)} className={`px-1.5 py-1 uppercase ${lang===l ? "text-[#e2c58d] border-b border-[#c6a46a]" : ""}`}>{l}</button>)}
+              {(["tn","ar","fr","en"] as Lang[]).map(l => <button key={l} onClick={() => setLang(l)} className={`px-1.5 py-1 uppercase ${lang===l ? "text-[#e2c58d] border-b border-[#c6a46a]" : ""}`}>{l}</button>)}
             </div>
             <button className="mobile-menu text-white" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu">{mobileOpen ? <X/> : <Menu/>}</button>
           </div>
@@ -264,24 +308,24 @@ export default function Home() {
 
       <section id="discover" className="section bg-[#123d2d] text-white">
         <div className="container">
-          <div className="eyebrow text-[#d7bd8d]">{lang === "ar" ? "اكتشف المنطقة" : lang === "fr" ? "À découvrir" : "Discover the region"}</div>
-          <h2 className="font-display text-[clamp(36px,4vw,54px)] mt-4 max-w-3xl">{lang === "ar" ? "من واحات نفزاوة، حكاية أرض وتمر." : lang === "fr" ? "Nefzaoua, une terre d’oasis et de dattes." : "Nefzaoua, a land of oases and dates."}</h2>
-          <p className="max-w-2xl text-white/75 leading-8 mt-4">{lang === "ar" ? "تعرف على واحات قبلي والنخيل ومشاهد الجنوب التونسي التي تمنح تمورنا أصلها وهويتها." : lang === "fr" ? "Découvrez les palmeraies de Kébili et les paysages du sud tunisien qui donnent à nos dattes leur origine et leur identité." : "Explore the palm groves of Kebili and the landscapes of southern Tunisia that give our dates their origin and identity."}</p>
+          <div className="eyebrow text-[#d7bd8d]">{(lang === "ar" || lang === "tn") ? "اكتشف المنطقة" : lang === "fr" ? "À découvrir" : "Discover the region"}</div>
+          <h2 className="font-display text-[clamp(36px,4vw,54px)] mt-4 max-w-3xl">{(lang === "ar" || lang === "tn") ? "من واحات نفزاوة، حكاية أرض وتمر." : lang === "fr" ? "Nefzaoua, une terre d’oasis et de dattes." : "Nefzaoua, a land of oases and dates."}</h2>
+          <p className="max-w-2xl text-white/75 leading-8 mt-4">{(lang === "ar" || lang === "tn") ? "تعرف على واحات قبلي والنخيل ومشاهد الجنوب التونسي التي تمنح تمورنا أصلها وهويتها." : lang === "fr" ? "Découvrez les palmeraies de Kébili et les paysages du sud tunisien qui donnent à nos dattes leur origine et leur identité." : "Explore the palm groves of Kebili and the landscapes of southern Tunisia that give our dates their origin and identity."}</p>
           <div className="grid md:grid-cols-3 gap-5 mt-10">
             <figure className="min-w-0">
               <img className="w-full aspect-[4/3] object-cover" src="https://commons.wikimedia.org/wiki/Special:FilePath/Zones%20humides%20oasiennes%20de%20K%C3%A9bili%2001.jpg" alt="Kebili oasis landscape in the Nefzaoua region" loading="lazy"/>
-              <figcaption className="mt-3 text-sm text-[#e4d3b3]">{lang === "ar" ? "واحات قبلي" : lang === "fr" ? "Les oasis de Kébili" : "The oases of Kebili"}</figcaption>
+              <figcaption className="mt-3 text-sm text-[#e4d3b3]">{(lang === "ar" || lang === "tn") ? "واحات قبلي" : lang === "fr" ? "Les oasis de Kébili" : "The oases of Kebili"}</figcaption>
             </figure>
             <figure className="min-w-0">
               <img className="w-full aspect-[4/3] object-cover" src="https://commons.wikimedia.org/wiki/Special:FilePath/Zones%20humides%20oasiennes%20de%20K%C3%A9bili%20sites%20Ramsar%20%283%29.jpg" alt="Wetland and palm grove near Zaafrane, Kebili" loading="lazy"/>
-              <figcaption className="mt-3 text-sm text-[#e4d3b3]">{lang === "ar" ? "المياه والنخيل في الواحة" : lang === "fr" ? "Eau et palmeraies" : "Water and palm groves"}</figcaption>
+              <figcaption className="mt-3 text-sm text-[#e4d3b3]">{(lang === "ar" || lang === "tn") ? "المياه والنخيل في الواحة" : lang === "fr" ? "Eau et palmeraies" : "Water and palm groves"}</figcaption>
             </figure>
             <figure className="min-w-0">
               <img className="w-full aspect-[4/3] object-cover" src="https://commons.wikimedia.org/wiki/Special:FilePath/Palm%20oasis%20in%20southern%20tunisia.jpg" alt="Palm oasis in southern Tunisia" loading="lazy"/>
-              <figcaption className="mt-3 text-sm text-[#e4d3b3]">{lang === "ar" ? "النخيل والصحراء التونسية" : lang === "fr" ? "Palmiers et désert tunisien" : "Palms and the Tunisian desert"}</figcaption>
+              <figcaption className="mt-3 text-sm text-[#e4d3b3]">{(lang === "ar" || lang === "tn") ? "النخيل والصحراء التونسية" : lang === "fr" ? "Palmiers et désert tunisien" : "Palms and the Tunisian desert"}</figcaption>
             </figure>
           </div>
-          <p className="text-[11px] text-white/55 mt-6">{lang === "ar" ? "مصادر الصور: Wikimedia Commons — صور واحات قبلي والجنوب التونسي." : "Image sources: Wikimedia Commons — Kebili oasis and southern Tunisia photographs."} <a className="underline underline-offset-4" href="https://commons.wikimedia.org/wiki/Category:Oasis_wetlands_of_Kebili" target="_blank" rel="noreferrer">Image collection & credits</a></p>
+          <p className="text-[11px] text-white/55 mt-6">{(lang === "ar" || lang === "tn") ? "مصادر الصور: Wikimedia Commons — صور واحات قبلي والجنوب التونسي." : "Image sources: Wikimedia Commons — Kebili oasis and southern Tunisia photographs."} <a className="underline underline-offset-4" href="https://commons.wikimedia.org/wiki/Category:Oasis_wetlands_of_Kebili" target="_blank" rel="noreferrer">Image collection & credits</a></p>
         </div>
       </section>
 
@@ -321,7 +365,7 @@ export default function Home() {
               <div className="field full"><label>{t.notes}</label><textarea rows={3} value={notes} onChange={e=>setNotes(e.target.value)} placeholder={t.notesPlaceholder}/></div>
             </div>
             <div className="quote-total"><span className="text-[10px] uppercase tracking-widest">{t.totalWeight}</span><strong>{weight.toLocaleString()} KG</strong></div>
-            <button className="btn btn-dark w-full" type="submit">{lang === "ar" ? "نسخ طلب عرض السعر" : lang === "fr" ? "Copier la demande de devis" : "Copy quote request"}<ArrowRight size={15}/></button>
+            <button className="btn btn-dark w-full" type="submit">{(lang === "ar" || lang === "tn") ? "نسخ طلب عرض السعر" : lang === "fr" ? "Copier la demande de devis" : "Copy quote request"}<ArrowRight size={15}/></button>
             <p className="form-note">{t.quoteHint}</p>
             {notice && <div role="status" className="mt-4 p-4 bg-[#edf3ed] text-[#234a32] text-xs leading-6 whitespace-pre-wrap">{notice}</div>}
           </form>
